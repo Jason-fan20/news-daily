@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "published_at": "2026-12-16T14:28:57",
+ "published_at": "2026-12-16T14:39:24",
  "files": {
   "arxiv_report.md": {
    "bytes": 6734,
@@ -10,7 +10,7 @@
   "daily.md": {
    "bytes": 228850,
    "lines": 1653,
-   "sha256_16": "8c389dabcfa8f133"
+   "sha256_16": "e8c45ce1d045ed14"
   },
   "summary.json": {
    "bytes": 3000,
