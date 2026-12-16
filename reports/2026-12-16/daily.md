@@ -1,6 +1,6 @@
 # 每日资讯简报 · 2026-12-16
 
-> 生成：2026-12-16 14:16 · 来源 51 个 · 原始条目 688 条 · 原始数据 `reports/2026-12-16/raw.json`
+> 生成：2026-12-16 14:28 · 来源 51 个 · 原始条目 688 条 · 原始数据 `reports/2026-12-16/raw.json`
 
 ## 🔥 今日热点雷达（跨源聚类）
 
@@ -342,6 +342,146 @@
 - [Weight Space Programming for Vision Language Model Repair](https://arxiv.org/abs/2611.23615) — 引用 9 · cs.CV · 2026-11-17
 - [$π^4$: A Foundation Model for 4D Scene Geometry and Motion](https://arxiv.org/abs/2611.23144) — 引用 8 · cs.CV · 2026-11-17
 - [BioEmu2: Scalable Emulation of Biomolecular Dynamics](https://arxiv.org/abs/2611.27924) — 引用 8 · cs.AI · 2026-11-20
+
+## 🐙 GitHub 全站雷达（全语言 · 新仓库 · 更新 · Release）
+
+> 数据源：GitHub Trending 全语言日/周榜 + 14 个语言日榜 + 中文/英文开发者圈 Trending + GitHub Search（近 1 天新建 / 近 7 天 ★>20 / 近 30 天 ★>100 / ★>5000 今日有推送）+ 热门仓库 releases.atom；共 371 个不重复仓库，34 个 release。
+
+**今日趋势语言分布**：Python 16 · TypeScript 4 · Shell 4 · Rust 3 · JavaScript 3 · Swift 3 · HTML 2 · Go 1 · C++ 1 · Brainfuck 1
+
+### 🔥 Trending 全语言日榜（11 个；括号内为今日新增 ★）
+- [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) ★107,252 · TypeScript (+3193 today) — Open-source AI video editor: edit your own footage, or create and remake any video with Cl
+- [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) ★17,774 · TypeScript (+2654 today) — 跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult conten
+- [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) ★16,637 · Python (+1685 today) — Autonomous Hacking Agent for Red Team
+- [horizon-rust/horizon](https://github.com/horizon-rust/horizon) ★14,221 · Rust (+1216 today) — Minecraft 26.3 rewritten in Rust.
+- [mksglu/context-mode](https://github.com/mksglu/context-mode) ★41,379 · JavaScript (+968 today) — Free, local plugin that keeps tool output out of your coding agent's context window. Sandb
+- [mattpocock/skills](https://github.com/mattpocock/skills) ★348,617 · Shell (+953 today) — Skills for Real Engineers. Straight from my .agents directory.
+- [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) ★273,180 · Python (+672 today) — The agent that grows with you
+- [danieldaeschle/rusty-teams](https://github.com/danieldaeschle/rusty-teams) ★2,034 · Rust (+621 today) — A fast, native Microsoft Teams chat client.
+- [obra/superpowers](https://github.com/obra/superpowers) ★338,719 · Shell (+588 today) — An agentic skills framework & software development methodology that works.
+- [openai/plugins](https://github.com/openai/plugins) ★9,356 · JavaScript (+106 today) — OpenAI Plugins
+- [shiyu-coder/Kronos](https://github.com/shiyu-coder/Kronos) ★49,546 · Python (+76 today) — Kronos: A Foundation Model for the Language of Financial Markets
+
+### 📅 Trending 周榜（17，显示前 12）
+- [mksglu/context-mode](https://github.com/mksglu/context-mode) ★41,379 · JavaScript — Free, local plugin that keeps tool output out of your coding agent's context window. Sandb
+- [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) ★16,637 · Python — Autonomous Hacking Agent for Red Team
+- [magnitudedev/magnitude](https://github.com/magnitudedev/magnitude) ★20,698 · Rust — Open source inference engine that spreads models across your GPU, RAM, and SSD so they run
+- [langbot-app/LangBot](https://github.com/langbot-app/LangBot) ★25,129 · Python — AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots 
+- [koala73/worldmonitor](https://github.com/koala73/worldmonitor) ★95,067 · TypeScript — Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopo
+- [PurpleDoubleD/locally-uncensored](https://github.com/PurpleDoubleD/locally-uncensored) ★9,432 · TypeScript — The all-in-one local AI studio for your desktop: chat, image and video generation and a co
+- [RinDig/icm-architect](https://github.com/RinDig/icm-architect) ★12,821 · Python — Agent skill: design any process, idea, or problem into an ICM workspace (folder structure 
+- [stablyai/orca](https://github.com/stablyai/orca) ★186,879 · TypeScript — Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy,
+- [jesdga95/basalt](https://github.com/jesdga95/basalt) ★7,482 · C++ — Local inference engine optimized for NVIDIA Blackwell
+- [hindsightai/hindsight](https://github.com/hindsightai/hindsight) ★73,793 · Python — Hindsight: Agent Memory That Learns
+- [unslothai/unsloth](https://github.com/unslothai/unsloth) ★84,265 · Python — Local UI to run and train LLMs and diffusion models fast. Supports GGUF, MLX, Qwen4, DeepS
+- [forcedotcom/sf-skills](https://github.com/forcedotcom/sf-skills) ★1,680 · Python — Salesforce's curated collection of agent skills for building applications. Optimized for A
+
+### 🧩 分语言 Today（每个语言 top 3）
+- **python**：[BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) ★16,637 +1685；[debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) ★128,600 +726；[NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) ★273,180 +672
+- **javascript**：[mksglu/context-mode](https://github.com/mksglu/context-mode) ★41,379 +968；[DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) ★214,112 +769；[openai/plugins](https://github.com/openai/plugins) ★9,356 +106
+- **typescript**：[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) ★107,252 +3193；[twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) ★17,774 +2654；[cursor/plugins](https://github.com/cursor/plugins) ★25,403 +594
+- **rust**：[horizon-rust/horizon](https://github.com/horizon-rust/horizon) ★14,221 +1216；[danieldaeschle/rusty-teams](https://github.com/danieldaeschle/rusty-teams) ★2,034 +621；[AlexsJones/llmfit](https://github.com/AlexsJones/llmfit) ★41,189 +486
+- **go**：[BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) ★43,160 +1303；[abhinavxd/libredesk](https://github.com/abhinavxd/libredesk) ★5,326 +563；[gotify/server](https://github.com/gotify/server) ★16,543 +103
+- **c++**：[mw00/project-maya](https://github.com/mw00/project-maya) ★4,072 +60；[ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) ★51,548 +38；[vpinball/vpinball](https://github.com/vpinball/vpinball) ★1,160 +19
+- **c**：[Genymobile/scrcpy](https://github.com/Genymobile/scrcpy) ★158,231 +592；[PureDarwin/PureDarwin](https://github.com/PureDarwin/PureDarwin) ★3,234 +86；[Gamer92000/echo-dot-assist](https://github.com/Gamer92000/echo-dot-assist) ★2,440 +77
+- **java**：[zaproxy/zaproxy](https://github.com/zaproxy/zaproxy) ★16,485 +36；[MorpheApp/morphe-patches](https://github.com/MorpheApp/morphe-patches) ★5,641 +20；[ghorbelhamdi/buddy-android](https://github.com/ghorbelhamdi/buddy-android) ★528 +20
+- **jupyter-notebook**：[openai/openai-cookbook](https://github.com/openai/openai-cookbook) ★78,353 +369；[microsoft/generative-ai-for-beginners](https://github.com/microsoft/generative-ai-for-beginners) ★125,488 +64；[rasbt/LLMs-from-scratch](https://github.com/rasbt/LLMs-from-scratch) ★110,036 +57
+- **c#**：[KnifeLemon/Filee](https://github.com/KnifeLemon/Filee) ★36,788 +385；[Tianyu199509/DeskBox](https://github.com/Tianyu199509/DeskBox) ★11,238 +97；[MrJackSpade/SuperMetroidDecomp](https://github.com/MrJackSpade/SuperMetroidDecomp) ★241 +57
+- **php**：[coollabsio/coolify](https://github.com/coollabsio/coolify) ★68,353 +43；[monicahq/monica](https://github.com/monicahq/monica) ★26,069 +24；[filamentphp/filament](https://github.com/filamentphp/filament) ★32,734 +13
+- **ruby**：[chatwoot/chatwoot](https://github.com/chatwoot/chatwoot) ★41,526 +63；[opf/openproject](https://github.com/opf/openproject) ★18,353 +38；[rails/rails](https://github.com/rails/rails) ★59,075 +17
+- **swift**：[omlahore/RemoveMacAI](https://github.com/omlahore/RemoveMacAI) ★6,626 +43；[exelban/stats](https://github.com/exelban/stats) ★44,060 +30；[lingyired/status-trio](https://github.com/lingyired/status-trio) ★2,424 +22
+- **kotlin**：[RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku) ★36,834 +160；[kushagrasinghx/BitChord](https://github.com/kushagrasinghx/BitChord) ★8,710 +62；[Mangi-11/Eta](https://github.com/Mangi-11/Eta) ★3,677 +37
+
+### 🆕 近 1 天新建仓库（全语言，stars 排序）（共 30，显示前 15）
+- [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) ★10045 · Python · 建于 2026-12-15 — The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent fo
+- [IdentityCop/car-negotiation-skill](https://github.com/IdentityCop/car-negotiation-skill) ★516 · 建于 2026-12-15 — 
+- [icodehq/icode-dive](https://github.com/icodehq/icode-dive) ★403 · Go · 建于 2026-12-15 — Open-source alternative to OpenAI Skydive: local-first, cross-platform computer-use runtim
+- [geohot0199/JEPA](https://github.com/geohot0199/JEPA) ★335 · Python · 建于 2026-12-15 — Here is it what you need.
+- [EschatiaLabs/localdive](https://github.com/EschatiaLabs/localdive) ★224 · Python · 建于 2026-12-15 — The fully local, free and open source alternative to OpenAI Skydive: audio computer use fo
+- [current/matter](https://github.com/current/matter) ★216 · TypeScript · 建于 2026-12-15 — The best way to control Claude Code, Codex and more from any computer or phone
+- [CircleWarden/jenny-mod-redesigned](https://github.com/CircleWarden/jenny-mod-redesigned) ★199 · 建于 2026-12-15 — A redesigned Jenny Mod hub for Minecraft Forge. New UI, improved AI, and working files for
+- [os6/nocamera](https://github.com/os6/nocamera) ★169 · Swift · 建于 2026-12-15 — read the color of anything you hold to your macbook's screen, with the camera off
+- [RitOnchain/awesome-claude-certifications](https://github.com/RitOnchain/awesome-claude-certifications) ★159 · Python · 建于 2026-12-15 — The complete free guide to every Claude certification and badge: 5 exams, 10 badges, 30 fr
+- [Get455by/crypto-trading-bots](https://github.com/Get455by/crypto-trading-bots) ★158 · 建于 2026-12-15 — ☁️ Cloud-based crypto trading bots for Bybit, Binance & OKX. Automate spot and futures tra
+- [CharlieDreemur/Anyone3D](https://github.com/CharlieDreemur/Anyone3D) ★139 · Python · 建于 2026-12-15 — A portrait to an editable 3D head in Blender. An agent skill for expression sheets, face f
+- [0xSero/obliterate-model](https://github.com/0xSero/obliterate-model) ★137 · Python · 建于 2026-12-15 — Agent skill for native-format refusal-direction ablation (OBLITERATUS) on any LLM (BF16/FP
+- [rfgplk/fibmalloc](https://github.com/rfgplk/fibmalloc) ★129 · C++ · 建于 2026-12-15 — an ultra low-latency, Fibonacci Forest memory allocator
+- [lymvista/DeskDive](https://github.com/lymvista/DeskDive) ★122 · Rust · 建于 2026-12-15 — Open-source 16 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms cap
+- [teee000/Roll-JEPA](https://github.com/teee000/Roll-JEPA) ★112 · Python · 建于 2026-12-15 — Roll-JEPA achieves 96.7% success across 40 jointly trained LIBERO tasks with a 20M-paramet
+
+### 🌱 近 7 天新建且 ★>20（共 30，显示前 12）
+- [tiann/iDroid](https://github.com/tiann/iDroid) ★14190 · C++ · 建于 2026-12-09 — Open an app. You're in iOS.
+- [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) ★10045 · Python · 建于 2026-12-15 — The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent fo
+- [51bodila/all-uncensored-ai](https://github.com/51bodila/all-uncensored-ai) ★7036 · Python · 建于 2026-12-10 — Your own uncensored AI on your computer or phone. One command checks your device, picks th
+- [51bodila/quant-trading-math](https://github.com/51bodila/quant-trading-math) ★4005 · Python · 建于 2026-12-09 — The math behind quant trading bots: 10 levels, 50 formulas, 148 tested Python functions fo
+- [Misakago/langcore-live2d-studio](https://github.com/Misakago/langcore-live2d-studio) ★3473 · TypeScript · 建于 2026-12-09 — LangCore Live2D Studio · 语核酱公益站 · 开源 WebGL2 动画与本地面捕工作台
+- [RitOnchain/awesome-free-ai-apis](https://github.com/RitOnchain/awesome-free-ai-apis) ★3003 · Python · 建于 2026-12-10 — Curated factory of every free AI API : 89 verified providers, 458 free models & upto 200,0
+- [ACE-Music/ACE-Music-V1-Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash) ★2761 · Python · 建于 2026-12-11 — ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they pl
+- [anomalyco/blood](https://github.com/anomalyco/blood) ★2130 · 建于 2026-12-12 — A safe systems programming language with zero unsafe, typed effects, value semantics, and 
+- [petergpt/cpp-3d-styles](https://github.com/petergpt/cpp-3d-styles) ★2006 · C++ · 建于 2026-12-11 — Explore 630 animation styles and 15 longer films. Find a look, study a shot and adapt the 
+- [anomalyco/tear](https://github.com/anomalyco/tear) ★1916 · TypeScript · 建于 2026-12-10 — Deterministic simulation and model-based testing. Verify your code.
+- [facebookresearch/universal-brain](https://github.com/facebookresearch/universal-brain) ★1684 · Jupyter Notebook · 建于 2026-12-09 — Universal Brain Model: a single foundation model for EEG, MEG, iEEG, fMRI and fNIRS
+- [warpdotdev/open-factory-spec](https://github.com/warpdotdev/open-factory-spec) ★1424 · 建于 2026-12-09 — Open Factory Spec is an open, declarative specification for building software factories.
+
+### ⭐ 近 30 天新建且 ★>100（共 30，显示前 10）
+- [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) ★28776 · Rust · 建于 2026-12-02 — A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headles
+- [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) ★16950 · Rust · 建于 2026-11-16 — Rewrite your app in Rust, piece by piece, checked against the original at every step. Work
+- [tiann/iDroid](https://github.com/tiann/iDroid) ★14190 · C++ · 建于 2026-12-09 — Open an app. You're in iOS.
+- [microsoft/FreeHand](https://github.com/microsoft/FreeHand) ★12362 · Python · 建于 2026-11-17 — The bitter lesson, applied to agent harnesses: preset workflows help weaker models but hol
+- [skuza-oss/vodka](https://github.com/skuza-oss/vodka) ★11679 · HLSL · 建于 2026-12-06 — VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launche
+- [rokartur/rscode](https://github.com/rokartur/rscode) ★11077 · Rust · 建于 2026-11-25 — Visual Studio Code, rebuilt in Rust
+- [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) ★10045 · Python · 建于 2026-12-15 — The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent fo
+- [gary23w/f-ck_data_brokers](https://github.com/gary23w/f-ck_data_brokers) ★9546 · Python · 建于 2026-11-26 — f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion 
+- [4lwayz/portwatch-vi](https://github.com/4lwayz/portwatch-vi) ★9231 · JavaScript · 建于 2026-11-21 — Does GTA VI run on PC yet? A live tracker of community recompilation and emulation efforts
+- [nvdriver/nvdriver](https://github.com/nvdriver/nvdriver) ★8858 · Rust · 建于 2026-11-27 — Clean-room Rust Linux kernel driver for NVIDIA GPUs (Maxwell through Blackwell) with stock
+
+### 🔁 大仓库今日有推送（★>5000）（共 30，显示前 12）
+- [morluto/rea](https://github.com/morluto/rea) ★500882 · TypeScript — Reverse engineer anything, Reimagine everything. RE anything from app behavior down to nat
+- [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) ★460301 · TypeScript — freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and compu
+- [EbookFoundation/free-programming-books](https://github.com/EbookFoundation/free-programming-books) ★403847 · Python — :books: Freely available programming books
+- [openclaw/openclaw](https://github.com/openclaw/openclaw) ★396272 · TypeScript — The AI that really does things. Any OS. Any Platform. The lobster way. 🦞
+- [nilbuild/developer-roadmap](https://github.com/nilbuild/developer-roadmap) ★373901 · TypeScript — Interactive roadmaps, guides and other educational content to help developers grow in thei
+- [mattpocock/skills](https://github.com/mattpocock/skills) ★348617 · Shell — Skills for Real Engineers. Straight from my .agents directory.
+- [awesome-selfhosted/awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) ★346657 — A list of Free Software network services and web applications which can be hosted on your 
+- [obra/superpowers](https://github.com/obra/superpowers) ★338719 · Shell — An agentic skills framework & software development methodology that works.
+- [affaan-m/ECC](https://github.com/affaan-m/ECC) ★323621 · JavaScript — The agent harness performance optimization system. Skills, instincts, memory, security, an
+- [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) ★273180 · Python — The agent that grows with you
+- [torvalds/linux](https://github.com/torvalds/linux) ★256895 · C — Linux kernel source tree
+- [react/react](https://github.com/react/react) ★251418 · JavaScript — The library for web and native user interfaces.
+
+### 🏷️ 今日热门仓库 Release（34）
+- [icodehq/icode-dive](https://github.com/icodehq/icode-dive/releases/tag/v0.1.1) — iCode Dive v0.1.1 · 2026-12-16
+- [icodehq/icode-dive](https://github.com/icodehq/icode-dive/releases/tag/v0.1.0) — iCode Dive v0.1.0 · 2026-12-16
+- [tiann/iDroid](https://github.com/tiann/iDroid/releases/tag/beta) — iDroid beta 0.9-67-gc817136 · 2026-12-16
+- [openclaw/openclaw](https://github.com/openclaw/openclaw/releases/tag/v2026.12.15-beta.2) — openclaw 2026.12.15-beta.2 · 2026-12-16
+- [openclaw/openclaw](https://github.com/openclaw/openclaw/releases/tag/release-publish%2Ff3b5cf2e59af-1797392501) — release-publish/f3b5cf2e59af-1797392501 · 2026-12-16
+- [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/releases/tag/v0.10.46) — v0.10.46 · 2026-12-15
+- [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/releases/tag/v0.10.45) — v0.10.45 · 2026-12-15
+- [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.17.1) — HentaiPark v0.17.1 · 2026-12-15
+- [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261215T065603Z-v1.0.4) — Hermes Agent canary canary.20261215T065603Z-v1.0.4 · 2026-12-15
+- [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall/releases/tag/v0.2.0) — Freefall v0.2.0 · 2026-12-15
+- [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall/releases/tag/v0.1.0) — v0.1.0 · 2026-12-15
+- [IdentityCop/car-negotiation-skill](https://github.com/IdentityCop/car-negotiation-skill/releases/tag/v1.0.0) — v1.0.0 - Initial release · 2026-12-15
+- [EschatiaLabs/localdive](https://github.com/EschatiaLabs/localdive/releases/tag/v0.1.0) — v0.1.0 · 2026-12-15
+- [CircleWarden/jenny-mod-redesigned](https://github.com/CircleWarden/jenny-mod-redesigned/releases/tag/v1.3.0) — Jenny Mod Redesigned v1.3.0 (1.18 - 1.21.11) · 2026-12-15
+- [os6/nocamera](https://github.com/os6/nocamera/releases/tag/v1.0) — nocamera v1.0 · 2026-12-15
+- [danieldaeschle/rusty-teams](https://github.com/danieldaeschle/rusty-teams/releases/tag/v0.11.0-nightly.202612152152) — v0.11.0-nightly.202612152152 · 2026-12-15
+- [danieldaeschle/rusty-teams](https://github.com/danieldaeschle/rusty-teams/releases/tag/v0.10.0) — v0.10.0 · 2026-12-15
+- [tiann/iDroid](https://github.com/tiann/iDroid/releases/tag/v0.9) — iDroid 0.9 · 2026-12-15
+- [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.17.0) — HentaiPark v0.17.0 · 2026-12-14
+- [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.4) — Hermes Agent v1.0.4 · 2026-12-14
+
+### 👤 Trending Developers（25）
+- [flaviomartil](https://github.com/flaviomartil) — Claude Code mod that pins Artifacts and Remote Control (/rc) to a desi
+- [danielmeppiel](https://github.com/danielmeppiel) — The Agentic SDLC Handbook — dual-audience guide for C-suite and practi
+- [igorlukanin](https://github.com/igorlukanin) — 
+- [backnotprop](https://github.com/backnotprop) — Use pstack with claude, codex, pi, antigravity - Skills and principles
+- [shiaho777](https://github.com/shiaho777) — The most full featured web-to-app toolkit on Android, a complete APK w
+- [mattt](https://github.com/mattt) — Exclude folders from Spotlight indexing on macOS
+- [cryppadotta](https://github.com/cryppadotta) — 
+- [LNPANDY](https://github.com/LNPANDY) — Play your own Switch games on iPhone/iPad — one-click macOS app, no te
+- [DeanChensj](https://github.com/DeanChensj) — 江山时序 · 中国历史交互地图时间轴 (403 BCE – Present) | Interactive Historical Atlas 
+- [mxsm](https://github.com/mxsm) — 🚀 Apache RocketMQ built in Rust 🦀 — faster, safer, and more memory-eff
 
 ## 🌍 世界雷达（全领域 · 多语种）
 
