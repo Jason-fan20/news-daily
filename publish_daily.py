@@ -107,6 +107,8 @@ def main():
                     'top_clusters', 'arxiv', 'github_radar', 'github_radar_errors',
                     'gmail_news', 'gmail_news_errors']
             summ = {k: st[k] for k in keep if k in st}
+            if isinstance(summ.get('gmail_news'), dict):
+                summ['gmail_news'] = {k: v for k, v in summ['gmail_news'].items() if k != 'query'}
             files['summary.json'] = sanitize(json.dumps(summ, ensure_ascii=False, indent=1)) + '\n'
         except Exception as e:
             sys.stderr.write('summary.json skipped: %s\n' % e)
