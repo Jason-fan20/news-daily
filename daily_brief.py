@@ -211,6 +211,17 @@ def main():
             json.dump(aires, f, ensure_ascii=False, indent=1)
     except Exception as e:
         sys.stderr.write('[ai_radar] failed: %s: %s\n' % (type(e).__name__, e))
+    # ---- GitHub all-languages radar (trending per language + new repos + updates + releases) ----
+    ghres = {}
+    try:
+        import github_radar
+        ghres = github_radar.fetch_all(date_str=date_str)
+        with open(os.path.join(outdir, 'github_radar.json'), 'w', encoding='utf-8') as f:
+            json.dump(ghres, f, ensure_ascii=False, indent=1)
+        with open(os.path.join(outdir, 'github_radar.md'), 'w', encoding='utf-8') as f:
+            f.write(github_radar.render_gh(ghres))
+    except Exception as e:
+        sys.stderr.write('[github_radar] failed: %s: %s\n' % (type(e).__name__, e))
     clusters = []
     try:
         import cluster as _cl
@@ -246,6 +257,8 @@ def main():
         'world_errors': len(world.get('errors', {})),
         'ai_radar': aires.get('stats', {}),
         'ai_radar_errors': aires.get('errors', {}),
+        'github_radar': ghres.get('stats', {}),
+        'github_radar_errors': list(ghres.get('errors', {}).keys()),
         'hot_clusters': len(clusters),
         'top_clusters': [{'label': c['label'], 'publishers': c['n_publishers'], 'score': c['score']} for c in clusters[:10]],
         'raw_json': os.path.join(outdir, 'raw.json'),

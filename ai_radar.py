@@ -254,8 +254,14 @@ def _parse_gh_trending(page, since='daily'):
     return out
 
 
-def fetch_gh_trending(since='daily'):
-    return _parse_gh_trending(_get('https://github.com/trending?since=%s' % since, timeout=25).decode('utf-8', 'replace'), since)
+def fetch_gh_trending(since='daily', lang=None, spoken=None):
+    url = 'https://github.com/trending'
+    if lang:
+        url += '/' + urllib.parse.quote(lang)
+    url += '?since=%s' % since
+    if spoken:
+        url += '&spoken_language_code=%s' % urllib.parse.quote(spoken)
+    return _parse_gh_trending(_get(url, timeout=25).decode('utf-8', 'replace'), since)
 
 
 def fetch_gh_search(q, sort='stars', per=12, min_stars=0):

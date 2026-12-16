@@ -116,6 +116,24 @@ def main():
         except Exception as e:
             sys.stderr.write('render arxiv_report failed: %s\n' % e)
 
+    # ---- GitHub all-languages radar (github_radar.json -> rendered; optional curated notes file appended) ----
+    gp = os.path.join(d, 'github_radar.json')
+    if os.path.exists(gp):
+        try:
+            import github_radar as _gr
+            g = json.load(open(gp, encoding='utf-8'))
+            out.append(_gr.render_gh(g).rstrip())
+            npath = os.path.join(HERE, 'github_notes.md')
+            if os.path.exists(npath):
+                notes = open(npath, encoding='utf-8').read().strip()
+                if notes:
+                    out.append('')
+                    out.append('### ✍️ GitHub 人工精选（github_notes.md）')
+                    out.append(notes)
+            out.append('')
+        except Exception as e:
+            sys.stderr.write('render github_radar failed: %s\n' % e)
+
     # ---- all-domain world radar (world.json) ----
     wp = os.path.join(d, 'world.json')
     if os.path.exists(wp):

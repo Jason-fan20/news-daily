@@ -92,6 +92,17 @@ try:
     print('arxiv_report ok', arxiv_stats)
 except Exception as e:
     print('arxiv failed:', type(e).__name__, e)
+# GitHub all-languages radar (trending all/per-language/weekly/spoken + new repos 1d/7d/30d + updates + releases)
+ghr_stats = {}
+try:
+    import github_radar
+    gh = github_radar.fetch_all()
+    json.dump(gh, open(os.path.join(d, 'github_radar.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    open(os.path.join(d, 'github_radar.md'), 'w', encoding='utf-8').write(github_radar.render_gh(gh))
+    ghr_stats = gh.get('stats', {})
+    print('github_radar', ghr_stats, 'errs', list(gh.get('errors', {}).keys()))
+except Exception as e:
+    print('github_radar failed:', type(e).__name__, e)
 # all-domain world radar (Google News topics x locales + intl outlets + Google Trends)
 try:
     import world_radar
@@ -114,6 +125,7 @@ json.dump({'date': os.path.basename(d), 'total': len(items), 'per_source': dict(
            'ai_radar': ar.get('stats', {}) if 'ar' in globals() else {},
            'ai_radar_errors': list(ar.get('errors', {}).keys()) if 'ar' in globals() else [],
            'arxiv': arxiv_stats if 'arxiv_stats' in globals() else {},
+           'github_radar': ghr_stats if 'ghr_stats' in globals() else {},
            'hot_clusters': len(cl) if 'cl' in globals() else 0}, open(os.path.join(d, 'status.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('date=%s total=%d' % (os.path.basename(d), len(items)))
 PYEOF
