@@ -716,7 +716,7 @@
 2. [即时生成的世界：随你而行生长的智能体世界模型](https://huggingface.co/papers/2612.22951) — 2026-12-16 · +40
    - 提出一种智能体世界模型，在用户抵达前即时生成新区域、响应交互并持续演化，融合视频模型与编码智能体。
 3. [AV-DuplexBench：全双工音视频对话交互动态评测基准](https://huggingface.co/papers/2612.11004) — 2026-12-16 · +24
-   - AV-Duplex
+   - AV-DuplexBench 提供统一基准，评测全双工音视频对话模型的交互动态。
 4. [InnovatorVL-v2：面向科学发现与产业的多模态大语言模型](https://huggingface.co/papers/2612.21257) — 2026-12-16 · +18
    - 推出 InnovatorVL-v2，基于 Qwen3.5-9B-Base 的 9B 稠密多模态模型，强化通用与科学理解能力。
 5. [Sage Evolve：黑盒动态观测驱动的自进化框架](https://huggingface.co/papers/2612.24800) — 2026-12-16 · +17
