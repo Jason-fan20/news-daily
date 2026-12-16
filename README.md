@@ -69,7 +69,7 @@ python arxiv_report.py --days 30 --top 25 --out reports/2026-12-16/arxiv_report.
 7. **arXiv RSS 只有最新公告日**（`announce_type=new`），全量历史靠 Atom API 的 `submittedDate`（见上）。
 8. **OpenAlex**：2026-12-16 起 cursor 翻页 401，`page=` 翻页免 key 可用。
 9. **x.com 访客页**内嵌 `tweet_results` JSON（需 unescape `\"`）；转发/他人帖子也会出现在页面里 → `x_watch.py` 按作者过滤；fxtwitter `/2/conversation/<id>` 拿回复串。
-10. **santa / 某些校园网**：HN 全族被 Infoblox DNS 拦截（返回 0，不崩）；`hot_radar.py` 对非 JSON 响应当 blocked 处理。
+10. **某些校园网 / 受限网络**：HN 全族被 Infoblox DNS 拦截（返回 0，不崩）；`hot_radar.py` 对非 JSON 响应当 blocked 处理。
 
 ## 参考与致谢（开源轮子）
 
