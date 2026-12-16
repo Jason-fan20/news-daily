@@ -348,6 +348,7 @@
 ## 🐙 GitHub 全站雷达（全语言 · 新仓库 · 更新 · Release）
 
 > 数据源：GitHub Trending 全语言日/周榜 + 14 个语言日榜 + 中文/英文开发者圈 Trending + GitHub Search（近 1 天新建 / 近 7 天 ★>20 / 近 30 天 ★>100 / ★>5000 今日有推送）+ 热门仓库 releases.atom；共 371 个不重复仓库，34 个 release。
+> 检索路径：Token 鉴权 API 并行（new_1d=api, new_7d_stars20=api, new_30d_stars100=api, updated_mega=api）
 
 **今日趋势语言分布**：Python 16 · TypeScript 4 · Shell 4 · Rust 3 · JavaScript 3 · Swift 3 · HTML 2 · Go 1 · C++ 1 · Brainfuck 1
 
