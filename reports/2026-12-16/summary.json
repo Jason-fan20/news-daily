@@ -1,8 +1,8 @@
 {
  "date": "2026-12-16",
- "generated_at": "2026-12-16T10:23:55",
- "elapsed_sec": 51.9,
- "total": 688,
+ "generated_at": "2026-12-16T14:42:38",
+ "elapsed_sec": 32.1,
+ "total": 692,
  "per_source": {
   "Hacker News": 10,
   "GitHub Trending": 10,
@@ -35,35 +35,40 @@
  "missing_source_keys": [
   "tencent"
  ],
- "radar_items": 213,
+ "radar_items": 216,
  "newsnow_platforms": 25,
- "newsnow_items": 446,
+ "newsnow_items": 448,
  "newsnow_failed": [],
  "weighted_hits_top": [
   {
-   "keyword": "英伟达",
-   "weight": 55.5,
-   "count": 8
-  },
-  {
-   "keyword": "机器人",
-   "weight": 40.33,
-   "count": 3
+   "keyword": "芯片",
+   "weight": 47.8,
+   "count": 5
   },
   {
    "keyword": "gpt-",
-   "weight": 38.5,
+   "weight": 47.0,
    "count": 4
   },
   {
-   "keyword": "agent",
-   "weight": 37.67,
-   "count": 6
+   "keyword": "英伟达",
+   "weight": 47.0,
+   "count": 7
   },
   {
-   "keyword": "芯片",
-   "weight": 36.33,
-   "count": 3
+   "keyword": "agent",
+   "weight": 45.29,
+   "count": 7
+  },
+  {
+   "keyword": "算力",
+   "weight": 38.0,
+   "count": 2
+  },
+  {
+   "keyword": "机器人",
+   "weight": 37.0,
+   "count": 4
   },
   {
    "keyword": "nvidia",
@@ -71,28 +76,23 @@
    "count": 1
   },
   {
-   "keyword": "deepseek",
-   "weight": 24.0,
-   "count": 4
-  },
-  {
    "keyword": "监管",
-   "weight": 21.0,
+   "weight": 24.0,
    "count": 2
   }
  ],
  "x_watch_posts": 11,
- "world_items": 1092,
+ "world_items": 1090,
  "world_trends": 480,
  "world_domains": {
+  "科学": 110,
   "科技": 90,
   "健康": 90,
   "时政": 427,
-  "科学": 110,
   "财经": 110,
   "娱乐": 140,
   "体育": 120,
-  "灾难": 5
+  "灾难": 3
  },
  "ai_radar": {
   "alphaxiv_hot": 30,
@@ -105,62 +105,62 @@
   "github_hot_30d": 12,
   "hf_models": 15,
   "hn_front": 30,
-  "hn_ai": 62,
-  "blogs": 165,
-  "elapsed_sec": 103.5
+  "hn_ai": 65,
+  "blogs": 177,
+  "elapsed_sec": 26.4
  },
  "ai_radar_errors": {},
- "hot_clusters": 23,
+ "hot_clusters": 18,
  "top_clusters": [
   {
-   "label": "gemini",
-   "publishers": 22,
-   "score": 53.62
-  },
-  {
-   "label": "nvidia",
-   "publishers": 20,
-   "score": 45.32
-  },
-  {
    "label": "芯片",
-   "publishers": 18,
-   "score": 42.32
-  },
-  {
-   "label": "英伟达",
-   "publishers": 14,
-   "score": 37.32
+   "publishers": 28,
+   "score": 74.36
   },
   {
    "label": "claude",
-   "publishers": 12,
-   "score": 31.03
+   "publishers": 23,
+   "score": 54.03
   },
   {
-   "label": "监管",
-   "publishers": 12,
-   "score": 28.32
-  },
-  {
-   "label": "人形机器人",
-   "publishers": 12,
-   "score": 27.2
-  },
-  {
-   "label": "gpt-6",
-   "publishers": 9,
-   "score": 25.32
-  },
-  {
-   "label": "jepa",
-   "publishers": 10,
-   "score": 23.88
+   "label": "英伟达",
+   "publishers": 19,
+   "score": 48.22
   },
   {
    "label": "deepseek",
+   "publishers": 15,
+   "score": 38.19
+  },
+  {
+   "label": "nvidia",
+   "publishers": 16,
+   "score": 37.32
+  },
+  {
+   "label": "监管",
+   "publishers": 13,
+   "score": 30.32
+  },
+  {
+   "label": "jepa",
+   "publishers": 11,
+   "score": 26.88
+  },
+  {
+   "label": "astra",
    "publishers": 7,
-   "score": 20.93
+   "score": 21.32
+  },
+  {
+   "label": "gemini",
+   "publishers": 5,
+   "score": 19.62
+  },
+  {
+   "label": "policy",
+   "publishers": 6,
+   "score": 19.56
   }
  ],
  "github_radar": {
@@ -175,7 +175,7 @@
   "updated_mega": 30,
   "releases": 34,
   "all_repos": 371,
-  "elapsed_sec": 8.9
+  "elapsed_sec": 11.1
  },
  "github_radar_errors": []
 }

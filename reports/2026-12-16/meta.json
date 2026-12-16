@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "published_at": "2026-12-16T14:39:24",
+ "published_at": "2026-12-16T14:42:39",
  "files": {
   "arxiv_report.md": {
    "bytes": 6734,
@@ -8,14 +8,14 @@
    "sha256_16": "190c57e08a3f9aa4"
   },
   "daily.md": {
-   "bytes": 228850,
-   "lines": 1653,
-   "sha256_16": "e8c45ce1d045ed14"
+   "bytes": 228899,
+   "lines": 1659,
+   "sha256_16": "2c40b27bef3f0865"
   },
   "summary.json": {
-   "bytes": 3000,
+   "bytes": 2987,
    "lines": 181,
-   "sha256_16": "4bae988d3383598f"
+   "sha256_16": "ee82561b6de81b1b"
   }
  },
  "source": "news-daily (scripts + daily.md)",
