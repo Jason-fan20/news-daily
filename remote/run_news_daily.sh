@@ -103,6 +103,17 @@ try:
     print('github_radar', ghr_stats, 'errs', list(gh.get('errors', {}).keys()))
 except Exception as e:
     print('github_radar failed:', type(e).__name__, e)
+# Gmail read-only newsletter radar (allowlisted senders only; GET only, never sends; needs ~/.gmail-mcp OAuth files — skipped cleanly if absent)
+gmail_stats = {}
+try:
+    import gmail_news
+    gmres = gmail_news.fetch_all()
+    json.dump(gmres, open(os.path.join(d, 'gmail_news.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    open(os.path.join(d, 'gmail_news.md'), 'w', encoding='utf-8').write(gmail_news.render(gmres))
+    gmail_stats = gmres.get('stats', {})
+    print('gmail_news', gmail_stats, 'errs', list(gmres.get('errors', {}).keys()))
+except Exception as e:
+    print('gmail_news failed:', type(e).__name__, e)
 # all-domain world radar (Google News topics x locales + intl outlets + Google Trends)
 try:
     import world_radar
@@ -126,6 +137,7 @@ json.dump({'date': os.path.basename(d), 'total': len(items), 'per_source': dict(
            'ai_radar_errors': list(ar.get('errors', {}).keys()) if 'ar' in globals() else [],
            'arxiv': arxiv_stats if 'arxiv_stats' in globals() else {},
            'github_radar': ghr_stats if 'ghr_stats' in globals() else {},
+           'gmail_news': gmail_stats if 'gmail_stats' in globals() else {},
            'hot_clusters': len(cl) if 'cl' in globals() else 0}, open(os.path.join(d, 'status.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('date=%s total=%d' % (os.path.basename(d), len(items)))
 PYEOF

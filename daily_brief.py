@@ -222,6 +222,17 @@ def main():
             f.write(github_radar.render_gh(ghres))
     except Exception as e:
         sys.stderr.write('[github_radar] failed: %s: %s\n' % (type(e).__name__, e))
+    # ---- Gmail read-only newsletter radar (allowlisted senders only; GET only, never sends) ----
+    gmailres = {}
+    try:
+        import gmail_news
+        gmailres = gmail_news.fetch_all(date_str=date_str)
+        with open(os.path.join(outdir, 'gmail_news.json'), 'w', encoding='utf-8') as f:
+            json.dump(gmailres, f, ensure_ascii=False, indent=1)
+        with open(os.path.join(outdir, 'gmail_news.md'), 'w', encoding='utf-8') as f:
+            f.write(gmail_news.render(gmailres))
+    except Exception as e:
+        sys.stderr.write('[gmail_news] failed: %s: %s\n' % (type(e).__name__, e))
     clusters = []
     try:
         import cluster as _cl
@@ -259,6 +270,8 @@ def main():
         'ai_radar_errors': aires.get('errors', {}),
         'github_radar': ghres.get('stats', {}),
         'github_radar_errors': list(ghres.get('errors', {}).keys()),
+        'gmail_news': gmailres.get('stats', {}),
+        'gmail_news_errors': list(gmailres.get('errors', {}).keys()),
         'hot_clusters': len(clusters),
         'top_clusters': [{'label': c['label'], 'publishers': c['n_publishers'], 'score': c['score']} for c in clusters[:10]],
         'raw_json': os.path.join(outdir, 'raw.json'),

@@ -104,7 +104,8 @@ def main():
             keep = ['date', 'generated_at', 'elapsed_sec', 'total', 'per_source', 'missing_source_keys', 'radar_items',
                     'newsnow_platforms', 'newsnow_items', 'newsnow_failed', 'weighted_hits_top', 'x_watch_posts',
                     'world_items', 'world_trends', 'world_domains', 'ai_radar', 'ai_radar_errors', 'hot_clusters',
-                    'top_clusters', 'arxiv', 'github_radar', 'github_radar_errors']
+                    'top_clusters', 'arxiv', 'github_radar', 'github_radar_errors',
+                    'gmail_news', 'gmail_news_errors']
             summ = {k: st[k] for k in keep if k in st}
             files['summary.json'] = sanitize(json.dumps(summ, ensure_ascii=False, indent=1)) + '\n'
         except Exception as e:

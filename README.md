@@ -10,6 +10,7 @@
 | 🤖 AI 研究雷达 | alphaXiv 热榜、HF Daily Papers 100 按赞、HF 趋势模型/数据集/Space、arXiv 11 类 RSS、GitHub trending 日/周 + 7 天新建/30 天新星、HN、14 个实验室博客 | paper / GitHub / 模型 / 实验室一个不漏 |
 | 📚 arXiv 全量库 | arXiv Atom API 按**提交日**全分类抓取 → SQLite + OpenAlex 引用 | 每日提交量、14 主题脉搏（最新提交日 vs 前 7 日均）、近 3 天高信号论文、窗口被引最高（可选，见下） |
 | 🐙 GitHub 全站雷达 | GitHub Trending 全语言日/周榜 + 14 个语言日榜 + 中/英文圈 + Trending Developers + Search API（近 1 天新建 / 近 7 天 ★>20 / 近 30 天 ★>100 / ★>5000 今日有推送）+ 热门仓库 releases.atom | 全语言所有仓库：今日新增★、24h star 变化、新仓库、大仓库更新、新版本 release |
+| 📧 Gmail 订阅邮件雷达（只读） | 本机 gmail-mcp OAuth（`~/.gmail-mcp`）→ Gmail API 只读 GET | 白名单订阅/论文提醒发件人（Semantic Scholar、TLDR、Import AI、HF、arXiv、Substack…）的邮件标题/摘要/链接；**只读、绝不发信/建草稿/改标签**，私人邮件/验证码/账单不入报告 |
 | 🌍 世界雷达 | Google News 8 大主题 × 多语种 + 71 家国际媒体 RSS + Google Trends 48 国/地区 + USGS | 时政/财经/体育/娱乐/科学/健康/科技/灾难，不只 AI |
 | 📊 热榜关键词加权命中 | NewsNow 公共 API 25 个平台（抖音/财联社/雪球/虎扑/掘金/…）+ TrendRadar 权重公式 | 热榜上真正和你话题相关的条目 |
 | 原有分区 | 26 个固定源（HN、GitHub、Lobsters、V2EX、IT之家、量子位、36氪、华尔街见闻、微博、BBC、Reuters、中文热榜聚合等） | 保留原样 |
@@ -28,12 +29,20 @@
 ├── arxiv_harvest.py        # arXiv 全量按提交日落 SQLite（含 OpenAlex 引用），CLI：--date/--days/--since --until/--update-cites/--stats
 ├── arxiv_report.py         # 从 SQLite 产出「有效信息」：每日量、14 主题脉搏、高信号论文、被引最高
 ├── github_radar.py         # GitHub 全站雷达（全语言 trending / 新仓库 / 更新 / releases / developers）
+├── gmail_news.py           # Gmail 只读订阅邮件雷达（GET only；allowlist 发件人；凭据 ~/.gmail-mcp 或 env GMAIL_MCP_DIR；本地可选 gmail_news.config.json）
 ├── skill/news-aggregator-skill/    # 内置（打了补丁的）上游 skill：github.com/cclank/news-aggregator-skill (MIT)
 ├── publish_daily.py        # 把当天的 daily.md + arxiv_report.md + summary.json 发布到本仓库 reports/<date>/ 并 push（render_daily.py 末尾自动调用）
 ├── remote/run_news_daily.sh        # Linux/macOS 一键脚本（含 arXiv 每日增量 + 发布）
 ├── reports/<YYYY-MM-DD>/           # 每日简报存档（本仓库每天更新）：daily.md、arxiv_report.md、summary.json、meta.json
 └── examples/2026-12-16/            # 一份真实产出示例：daily.md / arxiv_report.md / jepa_solved_analysis.md / postmortem-jepa.md
 ```
+
+## Gmail 只读订阅源（gmail_news.py，可选）
+
+- 复用本机 gmail-mcp 的 OAuth 凭据：`~/.gmail-mcp/credentials.json`（access/refresh token）+ `gcp-oauth.keys.json`；可用 env `GMAIL_MCP_DIR` 指定目录。没有凭据时该区块自动跳过（不影响其它源）。
+- **只读**：只发 HTTP GET（`users/me/profile`、`messages.list`、`messages.get`），代码里没有任何发信/草稿/改标签/删除的调用路径；唯一 POST 是 OAuth token 刷新。
+- **只收录白名单**：Semantic Scholar、TLDR、Import AI、The Batch、deeplearning.ai、Hugging Face、arXiv、Papers with Code、Substack、beehiiv、Ghost、Bens Bites、The Rundown 等订阅/论文提醒域名；私人邮件、验证码、账单、交易提醒一律过滤，不入报告。可在本地 `gmail_news.config.json` 增删 `include_domains` / `redact_senders` / `window_days`。
+- 拉到的邮件正文缓存在本地 `history/gmail_cache.json`（不入库、不发布）；报告里只出现标题、摘要、去跟踪参数的链接。token 与邮箱地址从不写进日志或报告。
 
 ## 每日简报存档（reports/）
 
@@ -87,6 +96,7 @@ python arxiv_report.py --days 30 --top 25 --out reports/2026-12-16/arxiv_report.
 8. **OpenAlex**：2026-12-16 起 cursor 翻页 401，`page=` 翻页免 key 可用。
 9. **x.com 访客页**内嵌 `tweet_results` JSON（需 unescape `\"`）；转发/他人帖子也会出现在页面里 → `x_watch.py` 按作者过滤；fxtwitter `/2/conversation/<id>` 拿回复串。
 10. **GitHub 提速（2026-12-16）**：Search API 未认证 10 次/分；**有 token（env `GITHUB_TOKEN`/`GH_TOKEN`，或本机 `gh auth token` 成功）→ 鉴权 API（30 次/分）4 个查询并行，全量 fetch_all 5–6s（search ~2s）**；无 token → 免 API 网页搜索 `github.com/search` 内嵌 JSON（`blackbirdSearchRoute.results`，10 条/页）并发作为快路径，失败才回退 API。注意 `github.com/search` 突发限流很凶（约 5 个并发请求后 HTTP 429，`Retry-After: 3600`），所以限并发 + 重试 + 回退。Trending HTML 页可并发（14 个语言页 + 周榜 + 中英文圈 + developers 全并发）；releases / commits 走 `github.com/<repo>/releases.atom` / `commits/<branch>.atom`，不占 API 配额；GitHubTrendingRSS（`mshibanami.github.io/GitHubTrendingRSS/{daily,weekly,monthly}/{all,<lang>}.xml`）是静态 CDN 的 trending 备源（6 个 feed 并发 0.8s）。
+12. **Gmail API 有 per-user query-cost 配额**（本项目用过「Units per minute per user」403）：`gmail_news.py` 只发 1 次 `messages.list`（`maxResults=40`）+ 顺序 `messages.get` 最多 25 封、间隔 0.25s、本地 cache 增量、403/429 退避 20s×2 后放弃本轮。另：只读 GET、只收白名单发件人；私人邮件/验证码/账单/交易永不进报告。
 11. **某些校园网 / 受限网络**：HN 全族被 Infoblox DNS 拦截（返回 0，不崩）；`hot_radar.py` 对非 JSON 响应当 blocked 处理。
 
 ## 参考与致谢（开源轮子）

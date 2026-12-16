@@ -155,6 +155,18 @@ def main():
         except Exception as e:
             sys.stderr.write('render world failed: %s\n' % e)
 
+    # ---- Gmail read-only newsletter radar (gmail_news.json -> rendered; allowlisted senders only) ----
+    gmp = os.path.join(d, 'gmail_news.json')
+    if os.path.exists(gmp):
+        try:
+            import gmail_news as _gm
+            gmres = json.load(open(gmp, encoding='utf-8'))
+            if gmres.get('stats', {}).get('available') and gmres.get('items'):
+                out.append(_gm.render(gmres).rstrip())
+                out.append('')
+        except Exception as e:
+            sys.stderr.write('render gmail_news failed: %s\n' % e)
+
     # ---- TrendRadar-style weighted keyword hits on multi-platform hot lists ----
     nnp = os.path.join(d, 'newsnow.json')
     if os.path.exists(nnp):
