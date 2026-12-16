@@ -123,6 +123,16 @@ def main():
             import github_radar as _gr
             g = json.load(open(gp, encoding='utf-8'))
             out.append(_gr.render_gh(g).rstrip())
+            gmd = os.path.join(d, 'github_picks.md')
+            if os.path.exists(gmd):
+                try:
+                    gm = open(gmd, encoding='utf-8').read().strip()
+                    if gm and (gm.startswith('###') or gm.startswith('## ') or gm.startswith('**')):
+                        out.append('')
+                        out.append('### ✍️ GitHub 人工精选')
+                        out.append(gm)
+                except Exception:
+                    pass
             npath = os.path.join(HERE, 'github_notes.md')
             if os.path.exists(npath):
                 notes = open(npath, encoding='utf-8').read().strip()
