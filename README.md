@@ -27,9 +27,24 @@
 ├── arxiv_harvest.py        # arXiv 全量按提交日落 SQLite（含 OpenAlex 引用），CLI：--date/--days/--since --until/--update-cites/--stats
 ├── arxiv_report.py         # 从 SQLite 产出「有效信息」：每日量、14 主题脉搏、高信号论文、被引最高
 ├── skill/news-aggregator-skill/    # 内置（打了补丁的）上游 skill：github.com/cclank/news-aggregator-skill (MIT)
-├── remote/run_news_daily.sh        # Linux/macOS 一键脚本（含 arXiv 每日增量）
+├── publish_daily.py        # 把当天的 daily.md + arxiv_report.md + summary.json 发布到本仓库 reports/<date>/ 并 push（render_daily.py 末尾自动调用）
+├── remote/run_news_daily.sh        # Linux/macOS 一键脚本（含 arXiv 每日增量 + 发布）
+├── reports/<YYYY-MM-DD>/           # 每日简报存档（本仓库每天更新）：daily.md、arxiv_report.md、summary.json、meta.json
 └── examples/2026-12-16/            # 一份真实产出示例：daily.md / arxiv_report.md / jepa_solved_analysis.md / postmortem-jepa.md
 ```
+
+## 每日简报存档（reports/）
+
+本仓库每天更新一次：`reports/<YYYY-MM-DD>/` 下保存当天的中文简报全文 `daily.md`（约 1500 行）、arXiv 全量摘要 `arxiv_report.md`、统计 `summary.json` 与 `meta.json`（文件 sha256）。
+它由 `publish_daily.py` 生成并 push：
+
+```bash
+python publish_daily.py --date 2026-12-16            # 发布指定日期并 push
+python publish_daily.py --date 2026-12-16 --dry-run  # 只看会改什么
+```
+
+`render_daily.py --date <d>` 写完 `daily.md` 后会自动调用它（仓库 clone 位于 `<news-daily>/repo` 时）；`remote/run_news_daily.sh` 末尾同理。
+自己部署时如果没有 `repo/` clone，可以 `git clone https://github.com/Jason-fan20/news-daily repo` 放在脚本同目录，或直接跳过（发布失败不影响简报生成）。
 
 ## 快速开始
 
