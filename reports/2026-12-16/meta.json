@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-16",
+ "published_at": "2026-12-16T14:15:58",
+ "files": {
+  "arxiv_report.md": {
+   "bytes": 6734,
+   "lines": 72,
+   "sha256_16": "190c57e08a3f9aa4"
+  },
+  "daily.md": {
+   "bytes": 207543,
+   "lines": 1513,
+   "sha256_16": "fe8719159f28a1c0"
+  },
+  "summary.json": {
+   "bytes": 2676,
+   "lines": 166,
+   "sha256_16": "74d62e819172f738"
+  }
+ },
+ "source": "news-daily (scripts + daily.md)",
+ "license": "MIT (scripts); news content belongs to original publishers"
+}

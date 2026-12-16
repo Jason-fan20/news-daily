@@ -1,0 +1,166 @@
+{
+ "date": "2026-12-16",
+ "generated_at": "2026-12-16T10:23:55",
+ "elapsed_sec": 51.9,
+ "total": 688,
+ "per_source": {
+  "Hacker News": 10,
+  "GitHub Trending": 10,
+  "Lobsters": 10,
+  "Dev.to": 10,
+  "Product Hunt": 10,
+  "InfoQ 中文": 10,
+  "少数派": 10,
+  "V2EX": 10,
+  "IT之家": 10,
+  "量子位": 10,
+  "arXiv": 10,
+  "HF Papers": 10,
+  "AIHOT": 10,
+  "TLDR AI": 1,
+  "Import AI": 4,
+  "36Kr": 10,
+  "Wall Street CN": 10,
+  "Tencent News": 10,
+  "Weibo Hot Search": 10,
+  "BBC Top News": 10,
+  "Reuters (Google News fallback)": 10,
+  "百度热搜": 10,
+  "头条热榜": 10,
+  "B站热门": 10,
+  "贴吧热议": 10,
+  "澎湃热榜": 10,
+  "知乎热榜": 10
+ },
+ "missing_source_keys": [
+  "tencent"
+ ],
+ "radar_items": 213,
+ "newsnow_platforms": 25,
+ "newsnow_items": 446,
+ "newsnow_failed": [],
+ "weighted_hits_top": [
+  {
+   "keyword": "英伟达",
+   "weight": 55.5,
+   "count": 8
+  },
+  {
+   "keyword": "机器人",
+   "weight": 40.33,
+   "count": 3
+  },
+  {
+   "keyword": "gpt-",
+   "weight": 38.5,
+   "count": 4
+  },
+  {
+   "keyword": "agent",
+   "weight": 37.67,
+   "count": 6
+  },
+  {
+   "keyword": "芯片",
+   "weight": 36.33,
+   "count": 3
+  },
+  {
+   "keyword": "nvidia",
+   "weight": 27.0,
+   "count": 1
+  },
+  {
+   "keyword": "deepseek",
+   "weight": 24.0,
+   "count": 4
+  },
+  {
+   "keyword": "监管",
+   "weight": 21.0,
+   "count": 2
+  }
+ ],
+ "x_watch_posts": 11,
+ "world_items": 1092,
+ "world_trends": 480,
+ "world_domains": {
+  "科技": 90,
+  "健康": 90,
+  "时政": 427,
+  "科学": 110,
+  "财经": 110,
+  "娱乐": 140,
+  "体育": 120,
+  "灾难": 5
+ },
+ "ai_radar": {
+  "alphaxiv_hot": 30,
+  "hf_daily": 25,
+  "arxiv_cats": 11,
+  "arxiv_picked": 50,
+  "github_trending_daily": 11,
+  "github_trending_weekly": 14,
+  "github_fresh_7d": 28,
+  "github_hot_30d": 12,
+  "hf_models": 15,
+  "hn_front": 30,
+  "hn_ai": 62,
+  "blogs": 165,
+  "elapsed_sec": 103.5
+ },
+ "ai_radar_errors": {},
+ "hot_clusters": 23,
+ "top_clusters": [
+  {
+   "label": "gemini",
+   "publishers": 22,
+   "score": 53.62
+  },
+  {
+   "label": "nvidia",
+   "publishers": 20,
+   "score": 45.32
+  },
+  {
+   "label": "芯片",
+   "publishers": 18,
+   "score": 42.32
+  },
+  {
+   "label": "英伟达",
+   "publishers": 14,
+   "score": 37.32
+  },
+  {
+   "label": "claude",
+   "publishers": 12,
+   "score": 31.03
+  },
+  {
+   "label": "监管",
+   "publishers": 12,
+   "score": 28.32
+  },
+  {
+   "label": "人形机器人",
+   "publishers": 12,
+   "score": 27.2
+  },
+  {
+   "label": "gpt-6",
+   "publishers": 9,
+   "score": 25.32
+  },
+  {
+   "label": "jepa",
+   "publishers": 10,
+   "score": 23.88
+  },
+  {
+   "label": "deepseek",
+   "publishers": 7,
+   "score": 20.93
+  }
+ ]
+}
