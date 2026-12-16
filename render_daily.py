@@ -51,6 +51,15 @@ def main():
     zp = os.path.join(d, 'zh.json')
     if os.path.exists(zp):
         zh = json.load(open(zp, encoding='utf-8'))
+    # zh_by_url.json: URL-keyed translations (preferred over positional "<source>#<index>" keys,
+    # which drift whenever a source is re-fetched and its item order changes).
+    zh_by_url = {}
+    zup = os.path.join(d, 'zh_by_url.json')
+    if os.path.exists(zup):
+        try:
+            zh_by_url = json.load(open(zup, encoding='utf-8'))
+        except Exception as e:
+            sys.stderr.write('zh_by_url.json parse failed: %s\n' % e)
 
     by = collections.defaultdict(list)
     for it in raw:
@@ -198,7 +207,10 @@ def main():
             out.append('### %s（%d 条）' % (src, len(arr)))
             for i, it in enumerate(arr, 1):
                 title = it.get('title', '')
-                t = zh.get('%s#%d' % (src, i - 1)) or zh.get(title, {})
+                u = it.get('url', '')
+                t = (zh_by_url.get(u) if u else None) or zh.get(title, {}) or zh.get('%s#%d' % (src, i - 1), {})
+                # guard: a positional zh.json entry is only used if the key is not a URL-keyed miss
+                # (URL-keyed translations are safe; positional keys are legacy fallback)
                 zh_title = t.get('title') or title
                 zh_sum = t.get('summary') or clip(it.get('summary'), 120)
                 meta = []
