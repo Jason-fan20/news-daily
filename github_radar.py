@@ -364,12 +364,18 @@ def fetch_all(workers=12, with_releases=True, date_str=None):
                     errors['search_html_' + name] = '%s: %s' % (type(e).__name__, str(e)[:80])
                     searches[name] = []
     missing = [name for name, q, pages, ms, per in search_queries if not searches.get(name)]
-    for name in missing:
-        q, per, ms = next((qq, per_, mm) for nn, qq, pages_, mm, per_ in search_queries if nn == name)
-        try:
-            searches[name] = _gh_search(q, 'stars', per, ms)
-        except Exception as e:
-            errors['search_api_' + name] = '%s: %s' % (type(e).__name__, str(e)[:80])
+    if missing:
+        # Fallback: api.github.com Search; run all missing queries in parallel (unauth 10/min, auth 30/min).
+        with cf.ThreadPoolExecutor(len(missing)) as ex:
+            fb = {}
+            for name in missing:
+                q, per, ms = next((qq, per_, mm) for nn, qq, pages_, mm, per_ in search_queries if nn == name)
+                fb[name] = ex.submit(_gh_search, q, 'stars', per, ms, 3)
+            for name in missing:
+                try:
+                    searches[name] = fb[name].result()
+                except Exception as e:
+                    errors['search_api_' + name] = '%s: %s' % (type(e).__name__, str(e)[:80])
     res['search_elapsed_sec'] = round(time.time() - t_search, 2)
     res['search_via'] = {name: ('api' if (use_api_first or any(x.get('via') != 'html' for x in searches.get(name, []))) and searches.get(name) else ('html' if searches.get(name) else 'none')) for name, q, pages, ms, per in search_queries}
     res['search_auth'] = use_api_first
@@ -483,8 +489,9 @@ def render_gh(g, top=12):
     L.append('')
     L.append('> 数据源：GitHub Trending 全语言日/周榜 + %d 个语言日榜 + 中文/英文开发者圈 Trending + GitHub Search（近 1 天新建 / 近 7 天 ★>20 / 近 30 天 ★>100 / ★>5000 今日有推送）+ 热门仓库 releases.atom；共 %d 个不重复仓库，%d 个 release。' % (
         st.get('trending_langs_ok', 0), st.get('all_repos', 0), st.get('releases', 0)))
-    if st.get('search_via'):
-        L.append('> 检索路径：%s（%s）' % ('Token 鉴权 API 并行' if g.get('search_auth') else '免 API 网页搜索并行（失败回退 API）', ', '.join('%s=%s' % (k, v) for k, v in st['search_via'].items())))
+    _via = g.get('search_via') or st.get('search_via')
+    if _via:
+        L.append('> 检索路径：%s（%s）' % ('Token 鉴权 API 并行' if g.get('search_auth') else '免 API 网页搜索并行（失败回退 API）', ', '.join('%s=%s' % (k, v) for k, v in _via.items())))
     if g.get('errors'):
         L.append('> ⚠️ 部分源失败：%s' % ', '.join(list(g['errors'])[:8]))
     L.append('')
