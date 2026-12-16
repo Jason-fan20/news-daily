@@ -118,3 +118,5 @@ json.dump({'date': os.path.basename(d), 'total': len(items), 'per_source': dict(
 print('date=%s total=%d' % (os.path.basename(d), len(items)))
 PYEOF
 if [ "$RENDER" = 1 ]; then "$PY" render_daily.py || true; fi
+# publish the day's briefing to the public repo (if this node has the repo clone)
+if [ -d "$BASE/repo/.git" ] && [ -f "$BASE/publish_daily.py" ]; then "$PY" "$BASE/publish_daily.py" --date "$(date +%F)" || true; fi

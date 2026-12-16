@@ -204,6 +204,17 @@ def main():
     md = '\n'.join(out) + '\n'
     open(os.path.join(d, 'daily.md'), 'w', encoding='utf-8').write(md)
     print('wrote', os.path.join(d, 'daily.md'), 'items', n_written, 'translated', len(zh))
+    # publish to the public repo (Jason-fan20/news-daily reports/<date>/) when the clone exists locally
+    try:
+        if os.path.isdir(os.path.join(HERE, 'repo', '.git')) and os.path.exists(os.path.join(HERE, 'publish_daily.py')):
+            import subprocess as _sp
+            r = _sp.run([sys.executable, os.path.join(HERE, 'publish_daily.py'), '--date', date_str],
+                        capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=120)
+            sys.stderr.write((r.stdout or '')[-500:])
+            if r.returncode != 0:
+                sys.stderr.write('publish_daily rc=%s %s\n' % (r.returncode, (r.stderr or '')[-300:]))
+    except Exception as e:
+        sys.stderr.write('publish_daily failed: %s\n' % e)
 
 
 if __name__ == '__main__':

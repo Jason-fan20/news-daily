@@ -5,7 +5,6 @@ venv/
 data/*.db
 data/*.db-wal
 data/*.db-shm
-reports/
 history/
 *.log
 .DS_Store
