@@ -162,5 +162,20 @@
    "publishers": 7,
    "score": 20.93
   }
- ]
+ ],
+ "github_radar": {
+  "trending_daily": 11,
+  "trending_weekly": 17,
+  "trending_langs_ok": 14,
+  "trending_lang_repos": 214,
+  "developers": 25,
+  "new_1d": 30,
+  "new_7d_stars20": 30,
+  "new_30d_stars100": 30,
+  "updated_mega": 30,
+  "releases": 34,
+  "all_repos": 371,
+  "elapsed_sec": 8.9
+ },
+ "github_radar_errors": []
 }
