@@ -9,7 +9,14 @@ default trending list. This module covers GitHub AS A WHOLE, every language:
   1. GitHub Trending: all-languages daily + weekly, per-language daily for 14 top languages
      (python, javascript, typescript, rust, go, c++, c, java, jupyter-notebook, c#, php, ruby,
      swift, kotlin), spoken-language zh / en, and GitHub Trending Developers.
-  2. GitHub Search API (10 req/min unauthenticated → sequential with sleeps/retries):
+  2. GitHub Search — NO API by default (2026-12-16 speed pass):
+     - Fast path: unauthenticated github.com/search HTML → embedded JSON (blackbirdSearchRoute),
+       no api.github.com quota; 4 queries in parallel (~0.5-1 s each); github.com/search rate-limits
+       bursts (HTTP 429, Retry-After up to 1 h once tripped) so requests are capped/retried, and
+       if web search is unavailable the code falls back to api.github.com (10 req/min unauth).
+     - Extra no-API feeds: GitHubTrendingRSS pre-built XML (mshibanami.github.io/GitHubTrendingRSS)
+       for daily/weekly/monthly all+per-language trending; releases.atom + commits.atom per repo.
+     Queries:
      - new repos created in last 1 day (all languages, sort=stars)
      - new repos created in last 7 days with stars>20 (all languages)
      - new repos created in last 30 days with stars>100 (all languages)
@@ -41,6 +48,36 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36'
 H = {'User-Agent': UA, 'Accept-Language': 'en-US,en;q=0.9'}
 GH_H = {'User-Agent': UA, 'Accept': 'application/vnd.github+json'}
+_GH_TOK = [None]  # sentinel: not probed yet
+
+
+def _gh_token():
+    """Optional GitHub token: env GITHUB_TOKEN/GH_TOKEN, else `gh auth token` (local gh CLI keyring).
+    With a token the API path is 30 search req/min (vs 10 unauth) and core 5000/h → parallel search
+    finishes in ~1-3 s with no rate-limit risk. Without it the code stays on the no-API path."""
+    if _GH_TOK[0] is not None:
+        return _GH_TOK[0]
+    tok = os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN') or ''
+    if not tok:
+        try:
+            import shutil
+            import subprocess
+            if shutil.which('gh'):
+                r = subprocess.run(['gh', 'auth', 'token'], capture_output=True, text=True, timeout=15)
+                if r.returncode == 0:
+                    tok = r.stdout.strip()
+        except Exception:
+            tok = ''
+    _GH_TOK[0] = tok or False
+    return _GH_TOK[0]
+
+
+def _gh_api_headers():
+    h = dict(GH_H)
+    tok = _gh_token()
+    if tok:
+        h['Authorization'] = 'Bearer ' + tok
+    return h
 HISTORY = os.path.join(HERE, 'history')
 
 LANGS = ['python', 'javascript', 'typescript', 'rust', 'go', 'c++', 'c', 'java', 'jupyter-notebook',
@@ -124,7 +161,7 @@ def _gh_search(q, sort='stars', per=30, min_stars=0, retries=5):
     d = None
     for attempt in range(retries):
         try:
-            d = json.loads(_get(url, timeout=25, headers=GH_H))
+            d = json.loads(_get(url, timeout=25, headers=_gh_api_headers()))
             break
         except Exception as e:
             if ('403' in str(e) or '429' in str(e)) and attempt < retries - 1:
@@ -150,6 +187,81 @@ def _gh_search(q, sort='stars', per=30, min_stars=0, retries=5):
             'source': 'GitHub Search: %s' % q,
         })
     return out
+
+
+def _gh_html_search(q, sort='stars', order='desc', page=1):
+    """Unauthenticated github.com/search HTML → embedded JSON (blackbirdSearchRoute).
+    No API quota (api.github.com Search = 10 req/min); the web endpoint allows parallel requests
+    (observed ~0.1-0.7 s each, 6 in parallel 0.67 s); it may return 429 when hammered → caller retries."""
+    u = 'https://github.com/search?q=%s&type=repositories&s=%s&o=%s' % (urllib.parse.quote(q), sort, order)
+    if page > 1:
+        u += '&p=%d' % page
+    raw = _get(u, timeout=25).decode('utf-8', 'replace')
+    m = re.search(r'<script type="application/json" data-target="react-app.embeddedData">(.*?)</script>', raw, re.S)
+    if not m:
+        raise RuntimeError('no embedded json (rate-limited / layout change?)')
+    d = json.loads(m.group(1))
+    route = (d.get('payload') or {}).get('blackbirdSearchRoute') or {}
+    out = []
+    for x in route.get('results') or []:
+        rp = x.get('repo') or {}
+        rinfo = rp.get('repository') or {}
+        full = x.get('hl_name') or ''
+        if not full and rinfo.get('owner_login') and rinfo.get('name'):
+            full = '%s/%s' % (rinfo['owner_login'], rinfo['name'])
+        if not full:
+            continue
+        out.append({
+            'repo': full, 'url': 'https://github.com/%s' % full,
+            'stars': x.get('followers') or 0, 'forks': 0, 'watchers': 0, 'open_issues': 0,
+            'created': '', 'pushed': '', 'updated': (rinfo.get('updated_at') or '')[:10],
+            'desc': _text(x.get('hl_trunc_description') or '')[:140],
+            'topics': (x.get('topics') or [])[:8], 'lang': x.get('language') or '',
+            'license': '', 'archived': bool(x.get('archived')),
+            'source': 'GitHub web search: %s' % q, 'via': 'html',
+        })
+    return out, route.get('result_count') or 0
+
+
+_HTML_SEM = None  # lazily created threading.Semaphore capping concurrent web-search requests
+
+
+def _gh_html_search_page_retry(q, sort='stars', page=1, retries=5):
+    """One web-search page; on 429 back off and retry (github.com/search rate-limits bursts)."""
+    global _HTML_SEM
+    if _HTML_SEM is None:
+        import threading
+        _HTML_SEM = threading.Semaphore(3)
+    import random
+    for attempt in range(retries):
+        with _HTML_SEM:
+            try:
+                out, _total = _gh_html_search(q, sort, 'desc', page)
+                return out
+            except Exception:
+                pass
+        time.sleep(1.2 + 1.8 * attempt + random.random() * 0.6)
+    return []
+
+
+def _gh_html_search_retry(q, sort='stars', pages=1, retries=5):
+    """Fetch `pages` pages (10 results each) of web search; page 1 first then extra pages only if needed.
+    github.com/search allows ~5 parallel requests in ~1 s before returning 429 → keep request count low
+    and rely on per-page retry; 10 results/page is enough for a top-N briefing."""
+    out = _gh_html_search_page_retry(q, sort, 1, retries)
+    if not out or pages <= 1:
+        return out
+    with cf.ThreadPoolExecutor(pages - 1) as ex:
+        futs = [ex.submit(_gh_html_search_page_retry, q, sort, p, retries) for p in range(2, pages + 1)]
+        for f in futs:
+            out.extend(f.result())
+    seen = set()
+    ded = []
+    for x in out:
+        if x['repo'] not in seen:
+            seen.add(x['repo'])
+            ded.append(x)
+    return ded
 
 
 def fetch_releases(repo, limit=3):
@@ -209,20 +321,58 @@ def fetch_all(workers=12, with_releases=True, date_str=None):
     d1 = (today - dt.timedelta(days=1)).isoformat()
     d7 = (today - dt.timedelta(days=7)).isoformat()
     d30 = (today - dt.timedelta(days=30)).isoformat()
+    # (name, query, pages, min_stars, api_per_page) — page = 10 web results; 4 queries × 1 page = 4 parallel requests
     search_queries = [
-        ('new_1d', 'created:>=%s' % d1, 30, 0),
-        ('new_7d_stars20', 'created:>=%s stars:>20' % d7, 30, 20),
-        ('new_30d_stars100', 'created:>=%s stars:>100' % d30, 30, 100),
-        ('updated_mega', 'stars:>5000 pushed:>=%s' % d1, 30, 5000),
+        ('new_1d', 'created:>=%s' % d1, 1, 0, 30),
+        ('new_7d_stars20', 'created:>=%s stars:>20' % d7, 2, 20, 30),
+        ('new_30d_stars100', 'created:>=%s stars:>100' % d30, 2, 100, 30),
+        ('updated_mega', 'stars:>5000 pushed:>=%s' % d1, 1, 5000, 30),
     ]
     searches = {}
-    for name, q, per, ms in search_queries:
+    # Path selection (2026-12-16):
+    #   token present  → api.github.com Search with auth (30 req/min) in PARALLEL, ~1-3 s total;
+    #   no token       → web search HTML embedded JSON in parallel (no API quota; 429 → retry),
+    #                    api.github.com (10 req/min) only as fallback for queries that failed.
+    t_search = time.time()
+    use_api_first = bool(_gh_token())
+
+    def _search_html_one(name, q, pages):
+        return [x for x in _gh_html_search_retry(q, 'stars', pages) if isinstance(x.get('stars'), int) and x['stars'] >= 0]
+
+    def _search_api_one(q, per, ms):
+        return [x for x in _gh_search(q, 'stars', per, ms) if isinstance(x.get('stars'), int) and x['stars'] >= ms]
+
+    if use_api_first:
+        with cf.ThreadPoolExecutor(workers) as ex:
+            futs = {name: ex.submit(_search_api_one, q, per, ms) for name, q, pages, ms, per in search_queries}
+            for name, q, pages, ms, per in search_queries:
+                try:
+                    searches[name] = futs[name].result()
+                except Exception as e:
+                    errors['search_api_' + name] = '%s: %s' % (type(e).__name__, str(e)[:80])
+                    searches[name] = []
+    else:
+        with cf.ThreadPoolExecutor(workers) as ex:
+            def _staggered(i, q, pages):
+                time.sleep(0.15 * i)
+                return _gh_html_search_retry(q, 'stars', pages)
+            html_f = {name: ex.submit(_staggered, i, q, pages) for i, (name, q, pages, ms, per) in enumerate(search_queries)}
+            for name, q, pages, ms, per in search_queries:
+                try:
+                    searches[name] = [x for x in html_f[name].result() if isinstance(x.get('stars'), int) and x['stars'] >= ms]
+                except Exception as e:
+                    errors['search_html_' + name] = '%s: %s' % (type(e).__name__, str(e)[:80])
+                    searches[name] = []
+    missing = [name for name, q, pages, ms, per in search_queries if not searches.get(name)]
+    for name in missing:
+        q, per, ms = next((qq, per_, mm) for nn, qq, pages_, mm, per_ in search_queries if nn == name)
         try:
             searches[name] = _gh_search(q, 'stars', per, ms)
         except Exception as e:
-            errors['search_' + name] = '%s: %s' % (type(e).__name__, str(e)[:100])
-            searches[name] = []
-        time.sleep(0.6)
+            errors['search_api_' + name] = '%s: %s' % (type(e).__name__, str(e)[:80])
+    res['search_elapsed_sec'] = round(time.time() - t_search, 2)
+    res['search_via'] = {name: ('api' if (use_api_first or any(x.get('via') != 'html' for x in searches.get(name, []))) and searches.get(name) else ('html' if searches.get(name) else 'none')) for name, q, pages, ms, per in search_queries}
+    res['search_auth'] = use_api_first
     # ---- 3) assemble + dedupe ----
     seen = {}
 
@@ -333,6 +483,8 @@ def render_gh(g, top=12):
     L.append('')
     L.append('> 数据源：GitHub Trending 全语言日/周榜 + %d 个语言日榜 + 中文/英文开发者圈 Trending + GitHub Search（近 1 天新建 / 近 7 天 ★>20 / 近 30 天 ★>100 / ★>5000 今日有推送）+ 热门仓库 releases.atom；共 %d 个不重复仓库，%d 个 release。' % (
         st.get('trending_langs_ok', 0), st.get('all_repos', 0), st.get('releases', 0)))
+    if st.get('search_via'):
+        L.append('> 检索路径：%s（%s）' % ('Token 鉴权 API 并行' if g.get('search_auth') else '免 API 网页搜索并行（失败回退 API）', ', '.join('%s=%s' % (k, v) for k, v in st['search_via'].items())))
     if g.get('errors'):
         L.append('> ⚠️ 部分源失败：%s' % ', '.join(list(g['errors'])[:8]))
     L.append('')

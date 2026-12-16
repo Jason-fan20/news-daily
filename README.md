@@ -86,7 +86,7 @@ python arxiv_report.py --days 30 --top 25 --out reports/2026-12-16/arxiv_report.
 7. **arXiv RSS 只有最新公告日**（`announce_type=new`），全量历史靠 Atom API 的 `submittedDate`（见上）。
 8. **OpenAlex**：2026-12-16 起 cursor 翻页 401，`page=` 翻页免 key 可用。
 9. **x.com 访客页**内嵌 `tweet_results` JSON（需 unescape `\"`）；转发/他人帖子也会出现在页面里 → `x_watch.py` 按作者过滤；fxtwitter `/2/conversation/<id>` 拿回复串。
-10. **GitHub Search API 未认证 10 次/分**：`github_radar.py` 的 4 个 search 查询串行 + 403 等 12s×N 重试；Trending HTML 页可并发（14 个语言页 + 周榜 + 中英文圈 + developers 全并发 25s 内完成）；releases 走 `github.com/<repo>/releases.atom`，不占 API 配额。
+10. **GitHub 提速（2026-12-16）**：Search API 未认证 10 次/分；**有 token（env `GITHUB_TOKEN`/`GH_TOKEN`，或本机 `gh auth token` 成功）→ 鉴权 API（30 次/分）4 个查询并行，全量 fetch_all 5–6s（search ~2s）**；无 token → 免 API 网页搜索 `github.com/search` 内嵌 JSON（`blackbirdSearchRoute.results`，10 条/页）并发作为快路径，失败才回退 API。注意 `github.com/search` 突发限流很凶（约 5 个并发请求后 HTTP 429，`Retry-After: 3600`），所以限并发 + 重试 + 回退。Trending HTML 页可并发（14 个语言页 + 周榜 + 中英文圈 + developers 全并发）；releases / commits 走 `github.com/<repo>/releases.atom` / `commits/<branch>.atom`，不占 API 配额；GitHubTrendingRSS（`mshibanami.github.io/GitHubTrendingRSS/{daily,weekly,monthly}/{all,<lang>}.xml`）是静态 CDN 的 trending 备源（6 个 feed 并发 0.8s）。
 11. **某些校园网 / 受限网络**：HN 全族被 Infoblox DNS 拦截（返回 0，不崩）；`hot_radar.py` 对非 JSON 响应当 blocked 处理。
 
 ## 参考与致谢（开源轮子）
