@@ -179,7 +179,6 @@
  },
  "github_radar_errors": [],
  "gmail_news": {
-  "query": "(from:semanticscholar.org OR from:tldr.tech OR from:importai.substack.com OR from:thebatch.com OR from:deeplearning.ai OR from:huggingface.co OR from:arxiv.org OR from:paperswithcode.com OR from:substack.com OR from:beehiiv.com OR from:buttondown.email OR from:ghost.io OR from:bensbites.com OR from:therundown.ai OR from:ai-supremacy.com) newer_than:7d -in:spam -in:trash",
   "available": true,
   "listed": 1,
   "fetched": 0,

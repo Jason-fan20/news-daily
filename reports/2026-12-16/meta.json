@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "published_at": "2026-12-16T15:33:50",
+ "published_at": "2026-12-16T15:34:03",
  "files": {
   "arxiv_report.md": {
    "bytes": 6734,
@@ -13,9 +13,9 @@
    "sha256_16": "22feb394f689b441"
   },
   "summary.json": {
-   "bytes": 3577,
-   "lines": 193,
-   "sha256_16": "8a594523dd31a428"
+   "bytes": 3190,
+   "lines": 192,
+   "sha256_16": "410b52ed832e5951"
   }
  },
  "source": "news-daily (scripts + daily.md)",
