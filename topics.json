@@ -1,0 +1,205 @@
+{
+ "updated": "2026-12-16T06:30+08:00",
+ "note": "关键词雷达话题表。每个 topic 的 queries 用于 Google News RSS (zh-CN / en-US) 与 HN Algolia 搜索；match 用于把召回条目与主 feed 条目做匹配计数。",
+ "topics": [
+  {
+   "id": "jepa",
+   "label": "JEPA / 世界模型",
+   "queries": [
+    "JEPA",
+    "Joint Embedding Predictive Architecture",
+    "LeCun world model",
+    "世界模型 JEPA",
+    "孙俊涵 JEPA"
+   ],
+   "match": [
+    "jepa",
+    "lecun",
+    "杨立昆",
+    "孙俊涵",
+    "junhan",
+    "joint embedding"
+   ],
+   "entities": [
+    "jepa",
+    "lecun",
+    "杨立昆",
+    "孙俊涵",
+    "junhan sun",
+    "sadl",
+    "intact"
+   ]
+  },
+  {
+   "id": "frontier-models",
+   "label": "前沿模型发布",
+   "queries": [
+    "OpenAI GPT release",
+    "Anthropic Claude release",
+    "Google Gemini release",
+    "DeepSeek release",
+    "OpenAI 发布 模型",
+    "Anthropic 发布"
+   ],
+   "match": [
+    "gpt-",
+    "gemini",
+    "claude",
+    "deepseek",
+    "qwen",
+    "kimi",
+    "grok",
+    "llama",
+    "新模型"
+   ],
+   "entities": [
+    "gpt-6.3",
+    "gpt-6",
+    "astra",
+    "skydive",
+    "lyria",
+    "gemini 4",
+    "gemini",
+    "claude",
+    "deepseek",
+    "qwen",
+    "kimi",
+    "grok",
+    "llama",
+    "happyoyster",
+    "inkling"
+   ]
+  },
+  {
+   "id": "agents",
+   "label": "Agent / 编程智能体",
+   "queries": [
+    "AI agent coding",
+    "Claude Code",
+    "Codex agent",
+    "AI 智能体 编程",
+    "agent skill framework"
+   ],
+   "match": [
+    "agent",
+    "智能体",
+    "claude code",
+    "codex",
+    "cursor",
+    "mcp"
+   ],
+   "entities": [
+    "claude code",
+    "codex",
+    "cursor",
+    "mcp",
+    "agent skills",
+    "superpowers",
+    "hermes-agent"
+   ]
+  },
+  {
+   "id": "embodied",
+   "label": "具身智能 / 机器人",
+   "queries": [
+    "embodied AI robot",
+    "humanoid robot AI",
+    "具身智能 机器人",
+    "人形机器人 AI"
+   ],
+   "match": [
+    "robot",
+    "机器人",
+    "humanoid",
+    "具身",
+    "vla"
+   ],
+   "entities": [
+    "humanoid",
+    "人形机器人",
+    "unitree",
+    "宇树",
+    "vla",
+    "world action model",
+    "world model"
+   ]
+  },
+  {
+   "id": "ai-research",
+   "label": "AI 研究热点",
+   "queries": [
+    "AI breakthrough claim",
+    "AI paper benchmark",
+    "AI 突破 论文",
+    "自监督学习 论文"
+   ],
+   "match": [
+    "paper",
+    "benchmark",
+    "arxiv",
+    "论文",
+    "breakthrough",
+    "sota"
+   ],
+   "entities": [
+    "openphysics",
+    "world model",
+    "world models"
+   ]
+  },
+  {
+   "id": "semis",
+   "label": "芯片 / 算力",
+   "queries": [
+    "Nvidia China AI chips",
+    "AI chip export",
+    "英伟达 芯片 出口",
+    "AI 算力 芯片"
+   ],
+   "match": [
+    "nvidia",
+    "英伟达",
+    "chip",
+    "芯片",
+    "h200",
+    "gpu",
+    "算力"
+   ],
+   "entities": [
+    "nvidia",
+    "英伟达",
+    "h200",
+    "h100",
+    "芯片",
+    "chip export",
+    "export control"
+   ]
+  },
+  {
+   "id": "policy",
+   "label": "AI 政策 / 地缘",
+   "queries": [
+    "AI regulation policy",
+    "AI 监管 政策",
+    "AI 安全 治理"
+   ],
+   "match": [
+    "regulation",
+    "监管",
+    "policy",
+    "治理",
+    "出口管制",
+    "export control"
+   ],
+   "entities": [
+    "regulation",
+    "regulatory",
+    "policy",
+    "监管",
+    "governance",
+    "export control",
+    "出口管制"
+   ]
+  }
+ ]
+}

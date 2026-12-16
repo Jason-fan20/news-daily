@@ -1,0 +1,86 @@
+# news-daily — 每天把「整个世界 + AI 研究前沿」拉成一份中文简报
+
+一个只用 **Python 标准库 + requests + beautifulsoup4** 的每日资讯聚合器：不配置任何 API key，不依赖付费服务，
+跑一遍（约 1–2 分钟）就能拿到一份 `daily.md`，覆盖：
+
+| 区块 | 来源 | 内容 |
+|---|---|---|
+| 🔥 今日热点雷达 | Google News RSS（中/英，`when:3d` 关键词）+ HN Algolia + 跨源实体聚类 | 没进任何榜单的热点也能召回（例：2026-12-13「孙俊涵彻底解决 JEPA」） |
+| 🐦 X 原帖追踪 | x.com 访客页 JSON + fxtwitter + Google News `site:x.com` | 直接拿到事件当事人的原始帖文、点赞/浏览和回复串 |
+| 🤖 AI 研究雷达 | alphaXiv 热榜、HF Daily Papers 100 按赞、HF 趋势模型/数据集/Space、arXiv 11 类 RSS、GitHub trending 日/周 + 7 天新建/30 天新星、HN、14 个实验室博客 | paper / GitHub / 模型 / 实验室一个不漏 |
+| 📚 arXiv 全量库 | arXiv Atom API 按**提交日**全分类抓取 → SQLite + OpenAlex 引用 | 每日提交量、14 主题脉搏（最新提交日 vs 前 7 日均）、近 3 天高信号论文、窗口被引最高（可选，见下） |
+| 🌍 世界雷达 | Google News 8 大主题 × 多语种 + 71 家国际媒体 RSS + Google Trends 48 国/地区 + USGS | 时政/财经/体育/娱乐/科学/健康/科技/灾难，不只 AI |
+| 📊 热榜关键词加权命中 | NewsNow 公共 API 25 个平台（抖音/财联社/雪球/虎扑/掘金/…）+ TrendRadar 权重公式 | 热榜上真正和你话题相关的条目 |
+| 原有分区 | 26 个固定源（HN、GitHub、Lobsters、V2EX、IT之家、量子位、36氪、华尔街见闻、微博、BBC、Reuters、中文热榜聚合等） | 保留原样 |
+
+## 目录结构
+
+```
+├── daily_brief.py          # 抓取入口：调 skill 的 fetch_news.py → newsnow_hot → hot_radar → x_watch → world_radar → ai_radar → cluster → status.json
+├── render_daily.py         # 渲染中文 daily.md（含 zh.json 译文合并）
+├── hot_radar.py topics.json        # 关键词雷达 + 话题表（7 个话题：queries / match / entities）
+├── cluster.py              # 跨源实体聚类（标题匹配，Jaccard≥0.5，≥2 发布方上榜）
+├── newsnow_hot.py          # NewsNow 公共 API 25 个热榜平台 + calculate_news_weight 加权命中
+├── x_watch.py x_watch.json # X 原帖 / 回复串追踪（x.com 访客页内嵌 JSON + fxtwitter + Google News）
+├── world_radar.py          # 全领域世界雷达（Google News 8 主题×多语种 + 71 媒体 RSS + Google Trends 48 geo + USGS）
+├── ai_radar.py             # AI 研究雷达（alphaXiv / HF / arXiv RSS / GitHub / HN / 实验室博客）
+├── arxiv_harvest.py        # arXiv 全量按提交日落 SQLite（含 OpenAlex 引用），CLI：--date/--days/--since --until/--update-cites/--stats
+├── arxiv_report.py         # 从 SQLite 产出「有效信息」：每日量、14 主题脉搏、高信号论文、被引最高
+├── skill/news-aggregator-skill/    # 内置（打了补丁的）上游 skill：github.com/cclank/news-aggregator-skill (MIT)
+├── remote/run_news_daily.sh        # Linux/macOS 一键脚本（含 arXiv 每日增量）
+└── examples/2026-12-16/            # 一份真实产出示例：daily.md / arxiv_report.md / jepa_solved_analysis.md / postmortem-jepa.md
+```
+
+## 快速开始
+
+依赖：Python 3.9+、`requests`、`beautifulsoup4`；可选 `huggingface_hub`（只用于下载 SADL 等外部权重，本仓库不需要）。
+
+```bash
+pip install requests beautifulsoup4
+python daily_brief.py --limit 10          # 抓取（约 40–90 秒）→ reports/<日期>/raw.json 等
+python render_daily.py --date 2026-12-16  # 渲染 reports/<日期>/daily.md
+```
+
+- `daily_brief.py --sources hackernews,arxiv --limit 5` 只抓指定源；`--date YYYY-MM-DD` 指定日期目录。
+- 找不到 `~/.claude/skills/news-aggregator-skill` 时会自动用仓库内 `skill/news-aggregator-skill/scripts/fetch_news.py`（内置版已含 36氪 RSS、华尔街见闻镜像、IT之家/量子位/知乎热榜补丁与旧 bs4 兼容）。
+- Linux/macOS：`bash remote/run_news_daily.sh --render`（或 `NEWS_DAILY_HOME=/path bash remote/run_news_daily.sh`）。
+
+### arXiv 全量库（可选，需要几分钟到半小时）
+
+```bash
+python arxiv_harvest.py --date 2026-12-15                      # 单日全分类（约 800–2000 篇）
+python arxiv_harvest.py --since 2026-11-16 --until 2026-12-15  # 30 天回填 → data/arxiv.db（~45k 篇，96 MB）
+python arxiv_harvest.py --update-cites --cites-days 30         # OpenAlex 引用数
+python arxiv_report.py --days 30 --top 25 --out reports/2026-12-16/arxiv_report.md
+```
+
+- Atom API：`export.arxiv.org/api/query?search_query=submittedDate:[YYYYMMDD0000+TO+YYYYMMDD2359]&start=S&max_results=200&sortBy=submittedDate&sortOrder=ascending`，单日总数 >2000 时自动切成 4 个 6 小时窗口；upsert 幂等，重复跑只更新。
+- OpenAlex 引用：arXiv source `S4306400194`；2026-12-16 起 cursor 翻页需要 API key（401），所以改用 `page=` 翻页 + `sort=cited_by_count:desc`（`cited_by_count:>1` 全量 + `>0` top200）。
+- `arxiv_report.py` 的主题脉搏锚定 DB 里**最新的提交日**（不是系统日期），对比前 7 天日均；14 个主题正则表在 `TOPICS` 里，可自行改。
+
+## 设计要点 / 踩过的坑
+
+1. **固定榜单 top-N 一定漏热点**：2026-12-16 早报 182 条里对「孙俊涵彻底解决 JEPA」0 命中，而 Google News `JEPA when:3d` 中英文有 19 条、6+ 家媒体。→ `hot_radar.py` + `cluster.py`（复盘见 `examples/2026-12-16/postmortem-jepa.md`）。
+2. **只有 AI 话题就是偏食**：修复前 AI/科技 367 条 vs 体育 3 条 → `world_radar.py` 用 8 主题 × 多语种轮询交错 + 71 家媒体 + 48 个地区 Trends。
+3. **HN Algolia 的 `OR` 是 AND 语义** → `ai_radar.py` 按关键词逐个查再合并；GitHub Search API 未认证 10 次/分 → 3 个查询串行 + 403 等 14s×N 重试。
+4. **NewsNow 在不同网络下 UA 要求不同**（云 IP 用完整 Chrome UA 会被 CF 403，`Mozilla/5.0` 可以）→ `newsnow_hot.py` 用 `Mozilla/5.0`。
+5. **Google News / Trends 429 限流** → Google News 重试 1 次；Trends 并发压到 4 + 3 次重试。
+6. **alphaXiv feed 必须带 `interval` 参数**（如 `interval=7 Days`），否则 400；`sort` 可选 Hot/GitHub/Likes/Views/Comments/Recent。
+7. **arXiv RSS 只有最新公告日**（`announce_type=new`），全量历史靠 Atom API 的 `submittedDate`（见上）。
+8. **OpenAlex**：2026-12-16 起 cursor 翻页 401，`page=` 翻页免 key 可用。
+9. **x.com 访客页**内嵌 `tweet_results` JSON（需 unescape `\"`）；转发/他人帖子也会出现在页面里 → `x_watch.py` 按作者过滤；fxtwitter `/2/conversation/<id>` 拿回复串。
+10. **santa / 某些校园网**：HN 全族被 Infoblox DNS 拦截（返回 0，不崩）；`hot_radar.py` 对非 JSON 响应当 blocked 处理。
+
+## 参考与致谢（开源轮子）
+
+| 项目 | 用途 |
+|---|---|
+| [cclank/news-aggregator-skill](https://github.com/cclank/news-aggregator-skill) (MIT) | 44+ 源抓取本体（已 vendor 到 `skill/`，带补丁） |
+| [TrendRadar](https://github.com/sansan0/TrendRadar) | `calculate_news_weight` 热榜权重公式（排名 0.6 + 频次 0.3 + 高位 0.1） |
+| [NewsNow](https://github.com/ourongxing/newsnow) 公共 API | 25 个热榜平台 |
+| alphaXiv / HuggingFace Daily Papers / arXiv / GitHub / Hacker News Algolia / OpenAlex / Google News RSS / Google Trends RSS / USGS | 公开数据源 |
+
+## 许可
+
+本仓库代码 MIT。`skill/news-aggregator-skill/` 为上游 MIT 项目的修改副本（补丁见 `fetch_news.py` 中 `LOCAL PATCH` 注释），其 README 与 SKILL.md 保留原样。
+`examples/` 里的内容来自 2026-12-16 的一次真实抓取，仅作示例；新闻与论文版权归原作者/发布方。
