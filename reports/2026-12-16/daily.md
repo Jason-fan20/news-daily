@@ -1,6 +1,6 @@
 # 每日资讯简报 · 2026-12-16
 
-> 生成：2026-12-16 15:33 · 来源 51 个 · 原始条目 692 条 · 原始数据 `reports/2026-12-16/raw.json`
+> 生成：2026-12-16 17:02 · 来源 51 个 · 原始条目 692 条 · 原始数据 `reports/2026-12-16/raw.json`
 
 ## 🔥 今日热点雷达（跨源聚类）
 
@@ -689,48 +689,48 @@
 ## AI 研究
 
 ### arXiv（10 条）
-1. [SuperSafe：基于约束强化学习的安全人形机器人全身控制](https://arxiv.org/abs/2612.25148v1) — 2026-12-15T18:59:39Z
-   - 在人形机器人全身运动跟踪中保持物理世界安全性的约束强化学习工作。
-2. [基于雅可比 vs 无迹非线性递推输入剔除估计：刚度、阻尼与 Bouc-Wen 滞回联合辨识](https://arxiv.org/abs/2612.25144v1) — 2026-12-15T18:59:02Z
-   - 仅输出条件下的结构状态-参数辨识方法研究。
-3. [AtomHarness：面向高效具身机器人的原子级驾驭](https://arxiv.org/abs/2612.25141v1) — 2026-12-15T18:58:43Z
-   - LLM agent 通过工具感知场景、控制机械臂的具身机器人工作。
-4. [世界模型的溯源追踪：这个 Agent 是在我的世界模型里训练的吗？](https://arxiv.org/abs/2612.25139v1) — 2026-12-15T18:58:23Z
-   - 探讨如何判断某个 agent 是否在自己的世界模型中被训练（数据溯源）。
-5. [Silent Completion：语言模型如何处理未言明的物理前提](https://arxiv.org/abs/2612.25135v1) — 2026-12-15T18:57:25Z
-   - 研究模型在物理题中默认补齐「无摩擦斜面」等未写明理想化假设的行为。
-6. [Just-in-Time Worlds：随你走到哪长到哪的 Agentic 世界模型](https://arxiv.org/abs/2612.25133v1) — 2026-12-15T18:56:58Z
-   - 不在事前构建、而是随用户探索即时生成新区域的世界模型。
-7. [LLM 多轮对话失败的元认知解剖](https://arxiv.org/abs/2612.25128v1) — 2026-12-15T18:56:04Z
-   - 分析多轮交互中上下文丢失、自我纠错失败等失败模式。
-8. [BigRabbit：面向消费级 GPU 的并发本地 MoE 推理与动态适配批处理](https://arxiv.org/abs/2612.25122v1) — 2026-12-15T18:54:04Z
-   - 让显存装不下权重的 MoE 模型在消费级 GPU 上并发服务多用户/多 agent。
-9. [Zevo：从零到进化的自主模型开发与自我改进](https://arxiv.org/abs/2612.25112v1) — 2026-12-15T18:50:58Z
-   - 研究让模型自主开发/改进模型的自进化方法。
-10. [区间上凸 bandit 的极小极大遗憾](https://arxiv.org/abs/2612.25108v1) — 2026-12-15T18:50:03Z
-   - 凸 bandits 在区间上的 minimax regret 理论分析。
+1. [ReSight：面向指代视频目标分割的智能体式跟踪](https://arxiv.org/abs/2612.25148v1) — 2026-12-15T18:59:39Z
+   - ReSight 提出智能体式跟踪方法，用于指代视频目标分割，在运动、消失及相似物体干扰中保持目标身份。
+2. [PokeBot：用手机和一次戳击构建物理就绪的数字孪生](https://arxiv.org/abs/2612.25144v1) — 2026-12-15T18:59:02Z
+   - PokeBot 借助带力读数的人手戳击与单部手机，低成本重建可用于物理仿真的数字孪生。
+3. [SafeUMM：统一多模态模型的安全对齐方法](https://arxiv.org/abs/2612.25141v1) — 2026-12-15T18:58:43Z
+   - SafeUMM 通过学习式精修与效用感知奖励，在保持实用性的同时提升统一多模态模型理解与生成的安全性。
+4. [BanDiT：冻结扩散Transformer一次剪枝，适配任意预算](https://arxiv.org/abs/2612.25139v1) — 2026-12-15T18:58:23Z
+   - 提出 BanDiT，对冻结的扩散 Transformer 一次性剪枝，即可适配任意计算预算。
+5. [为机器认知辩护](https://arxiv.org/abs/2612.25135v1) — 2026-12-15T18:57:25Z
+   - 学习型人工系统既展现出类比、规划等可作认知描述的能力，也出现人类与动物不会有的失败，相关研究横跨多学科。
+6. [田径训练：高亮度LHC条件下机器学习径迹寻找器基准测试](https://arxiv.org/abs/2612.25133v1) — 2026-12-15T18:56:58Z
+   - 该基准测试评估机器学习径迹寻找器在高亮度LHC条件下重建常规径迹的表现。
+7. [听见音符，却听不出旋律：前沿音频模型为何需要关系性音高几何](https://arxiv.org/abs/2612.25128v1) — 2026-12-15T18:56:04Z
+   - 音频语言模型能识别单音并比较高低，但音程与和弦等相对音高能力明显落后，作者认为瓶颈在于音频 token 未体现对数频率的平移对称性。
+8. [RoboRSIBench：具身智能体递归自我改进基准](https://arxiv.org/abs/2612.25122v1) — 2026-12-15T18:54:04Z
+   - 提出 RoboRSIBench，评测具身智能体通过迭代改进代码、技能或记忆实现递归自我改进的能力。
+9. [NeoGFM：面向节点与链接任务的先验拟合图基础模型](https://arxiv.org/abs/2612.25112v1) — 2026-12-15T18:50:58Z
+   - NeoGFM 是一种先验拟合的图基础模型，用于节点与链接（边）预测任务。
+10. [基于流式子空间跟踪的抗遗忘持续模型合并](https://arxiv.org/abs/2612.25108v1) — 2026-12-15T18:50:03Z
+   - 持续模型合并以流式方式合并多个任务专用模型，但现有方法存在任务遗忘问题，早期任务准确率随新任务到来而下降。
 
 ### HF Papers（10 条）
-1. [OpenPhysics-Bench：衡量前沿物理中的自主 AI 研究能力](https://huggingface.co/papers/2612.22573) — 2026-12-16 · +61
-   - 评测自主 AI agent 能否在开放物理问题上取得可验证进展（当日 +95 赞）。
-2. [ArcheOne-3D：在真实场景中定位任意 3D 物体](https://huggingface.co/papers/2612.22951) — 2026-12-16 · +40
-   - 3D 原生多模态大模型，按指令做 3D 物体定位并输出结构化 3D 框。
-3. [AuxGeoWAM：世界动作模型的辅助几何去噪](https://huggingface.co/papers/2612.11004) — 2026-12-16 · +24
-   - 用辅助几何扩散 Transformer 以真值 XYZ 点图监督机器人策略骨干。
-4. [OpenOCRv2 技术报告：开源通用 OCR 系统迈入 2.0](https://huggingface.co/papers/2612.21257) — 2026-12-16 · +18
-   - 开源通用 OCR 系统，兼顾文字内容与位置的准确与高效识别。
-5. [CAMEL 框架：面向扩展 agent 系统的综合框架](https://huggingface.co/papers/2612.24800) — 2026-12-16 · +17
-   - 模块化多智能体框架，用于研究扩展 agent、环境与演化的 scaling law。
-6. [NexTron：面向前沿模型的下一代训练引擎](https://huggingface.co/papers/2612.13532) — 2026-12-16 · +9
-   - Physion Labs 的 GPU 无关训练引擎，聚焦前沿模型训练成本。
-7. [Track Action Model：把 3D 点跟踪器改造成通用操作策略](https://huggingface.co/papers/2612.24999) — 2026-12-16 · +4
-   - 将预训练视频扩散 3D 点跟踪器改造为预测稠密 3D 场景运动与机器人动作的策略。
-8. [SENS：通过 OPD 实现按需合成的自进化 LLM](https://huggingface.co/papers/2612.23625) — 2026-12-16 · +3
-   - 让模型按自身当前状态持续生成适配的训练数据以实现自我进化。
-9. [SENS：通过 OPD 实现按需合成的自进化 LLM](https://huggingface.co/papers/2612.15996) — 2026-12-16 · +3
-   - 让模型按自身当前状态持续生成适配训练数据以自我进化。
-10. [HiDream Video：从原生生成走向 Agentic 的物理与因果智能](https://huggingface.co/papers/2612.20844) — 2026-12-16 · Trending
-   - 视频生成模型 HiDream Video，强调物理与因果理解。
+1. [360°-JEPA：潜空间预测即所需一切](https://huggingface.co/papers/2612.22573) — 2026-12-16 · +61
+   - 360°-JEPA 利用球面光线对应关系，以简单的潜空间预测目标，将未修改的预训练视觉编码器适配到无标注全景图。
+2. [即时生成的世界：随你而行生长的智能体世界模型](https://huggingface.co/papers/2612.22951) — 2026-12-16 · +40
+   - 提出一种智能体世界模型，在用户抵达前即时生成新区域、响应交互并持续演化，融合视频模型与编码智能体。
+3. [AV-DuplexBench：全双工音视频对话交互动态评测基准](https://huggingface.co/papers/2612.11004) — 2026-12-16 · +24
+   - AV-Duplex
+4. [InnovatorVL-v2：面向科学发现与产业的多模态大语言模型](https://huggingface.co/papers/2612.21257) — 2026-12-16 · +18
+   - 推出 InnovatorVL-v2，基于 Qwen3.5-9B-Base 的 9B 稠密多模态模型，强化通用与科学理解能力。
+5. [Sage Evolve：黑盒动态观测驱动的自进化框架](https://huggingface.co/papers/2612.24800) — 2026-12-16 · +17
+   - 开源框架采用双循环架构，将模型优化与动态能力观测结合，由观测持续引导训练优先级。
+6. [闭环触觉：面向富接触操作的分层视触世界动作模型](https://huggingface.co/papers/2612.13532) — 2026-12-16 · +9
+   - 提出大规模视触觉-语言-动作数据集与分层视触世界动作模型，在执行与预测层面引入触觉反馈，提升真实操作成功率与泛化性。
+7. [灵巧操作的分层策略学习：现状与未来](https://huggingface.co/papers/2612.24999) — 2026-12-16 · +4
+   - 灵巧操作系统可分为任务决策、动作生成与接触执行三层，接触执行与接触数据成为未来进展的关键瓶颈。
+8. [为人工智能寻找科学机遇](https://huggingface.co/papers/2612.23625) — 2026-12-16 · +3
+   - 研究团队开发 AI Science Navigator，从科学文献中识别 AI 可推进的研究机会。
+9. [Edge-Expert VLA：视觉-语言-动作模型的高效多视角融合](https://huggingface.co/papers/2612.15996) — 2026-12-16 · +3
+   - EE-VLA 为额外相机视角分配轻量视觉专家，生成紧凑 token 用于动作生成，在降低计算的同时保持或提升机器人操作性能。
+10. [Delta-Softmax Attention：键选择性擦除实现无界召回](https://huggingface.co/papers/2612.20844) — 2026-12-16 · Trending
+   - 通过阈值化余弦擦除与页对齐位置机制，实现长上下文记忆高效移除、测试时扩展与冻结模型适配，仅增极少参数。
 
 ### AIHOT（10 条）
 1. [Google Labs 的 Josh Woodward：新 Gemini 智能体修复两个 bug 后开始全速放量](https://aihot.news/items/e05s6quu3bbp42v0fvosnflpv) — Wed, 16 Dec 2026 03:04:55 GMT
@@ -755,18 +755,18 @@
    - 软件开发者 Riley Walz 于 2025 年 5 月替自己在美国犹他州认证在线大学 Newlane University 注册，让 AI 智能体完成 22 门课程和 22 次视频口试，2026 年 9 月拿到副学士学位，无人察觉作弊…
 
 ### TLDR AI（1 条）
-1. [OpenAI Skydive 🪂、Gemini agent 📅、DeepSeek Flash ⚡](https://tldr.tech/ai/2026-12-15) — Tue, 15 Dec 2026 00:00:00 GMT
-   - TLDR AI 2026-12-15 期：OpenAI Skydive、Gemini agent、DeepSeek Flash 等。
+1. [OpenAI Skydive、Gemini 智能体、DeepSeek Flash](https://tldr.tech/ai/2026-12-15) — Tue, 15 Dec 2026 00:00:00 GMT
+   - 本期 TLDR AI 聚焦 OpenAI Skydive、Gemini 智能体与 DeepSeek Flash 三项动态。
 
 ### Import AI（4 条）
-1. [Import AI 484：半自主 AI 研究；Google 细胞 LLM；以及写给 AI 的情书](https://importai.substack.com/p/import-ai-484-semi-autonomous-ai) — Mon, 07 Dec 2026 14:02:45 GMT
-   - Jack Clark 周报最新一期（12-07）：半自主 AI 科研、Google 的细胞 LLM 等。
-2. [Import AI 483：Google 自愈数据中心；自主电气工程；AI 与科学方法](https://importai.substack.com/p/import-ai-483-googles-self-healing) — Mon, 30 Nov 2026 13:31:36 GMT
-   - Import AI 483 期（11-30）。
-3. [Import AI 482：华为内核基准；机载无人机探测；国家实验室 AI 科学基准](https://importai.substack.com/p/import-ai-482-huawei-kernel-benchmarks) — Mon, 23 Nov 2026 14:11:17 GMT
-   - Import AI 482 期（11-23）。
-4. [Import AI 481：AI 分包商；给 AI 的湿实验室；开发过程中的欺瞒](https://importai.substack.com/p/import-ai-481-ai-sub-contractors) — Mon, 16 Nov 2026 14:01:15 GMT
-   - Import AI 481 期（11-16）。
+1. [Import AI 484：半自主AI研究、Google细胞LLM、给AI的情书](https://importai.substack.com/p/import-ai-484-semi-autonomous-ai) — Mon, 07 Dec 2026 14:02:45 GMT
+   - 本期介绍半自主AI研究、Google的细胞LLM，以及一封写给AI的情书；因孩子发烧，本期篇幅较短。
+2. [Import AI 483：Google 自愈数据中心、自主电气工程、AI 与科学方法](https://importai.substack.com/p/import-ai-483-googles-self-healing) — Mon, 30 Nov 2026 13:31:36 GMT
+   - 本期 Import AI 关注 Google 自愈数据中心、自主电气工程，以及 AI 与科学方法的关系。
+3. [Import AI 482：华为内核基准测试、空中无人机检测与国家实验室AI科学基准](https://importai.substack.com/p/import-ai-482-huawei-kernel-benchmarks) — Mon, 23 Nov 2026 14:11:17 GMT
+   - 本期涵盖华为芯片内核优化基准AscendGYM、空中无人机检测，以及某国家实验室的AI科学基准。
+4. [Import AI 481：AI 分包商、湿实验室与开发期欺骗](https://importai.substack.com/p/import-ai-481-ai-sub-contractors) — Mon, 16 Nov 2026 14:01:15 GMT
+   - 本期 Import AI 关注 AI 系统通过分包自我改进、面向 AI 的湿实验室，以及开发过程中的欺骗行为。
 
 ### 量子位（10 条）
 1. [国产AI用代码重建了整个卢浮宫，居然还是个Flash模型！](https://www.qbitai.com/2026/12/517454.html) — Tue, 15 Dec 2026 13:06:02 +0000
@@ -792,114 +792,113 @@
 ## 科技开源
 
 ### Hacker News（10 条）
-1. [研究者因 Apple 迟迟不回应，公开 iOS 零日漏洞利用](https://www.youtube.com/watch?v=1Lka-hNXP74) — 7 hours ago · 535 points
-   - 一名安全研究者称在向 Apple 报告后未获回应，遂公开了 iOS 零日利用代码；HN 当日热度第一。
-2. [OpenPilot 1.0 发布](https://jaywamsted.substack.com/p/i-dont-want-to-brag-but-i-solved) — 2 hours ago · 134 points
-   - comma.ai 发布开源驾驶辅助系统 OpenPilot 的 1.0 版本。
-3. [CVS 强制安装的处方 App 训练 AI 并基于健康信息卖广告](https://github.com/lostfnm/hotd0g) — 15 hours ago · 2071 points
-   - 讨论 CVS 强制用户使用的处方药 App 的隐私政策：会用健康信息训练 AI 并用于广告。
-4. [Show HN：Dedalus Machines——把「E」放回 EC2](https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/) — 4 hours ago · 146 points
-   - 一个 Show HN 项目，定位为补回 EC2 缺失的弹性/易用性。
-5. [Fibmalloc：号称最快的新通用内存分配器](https://blog.comma.ai/openpilot1.0/) — 12 hours ago · 778 points
-   - 新的通用内存分配器实现，作者宣称速度超过现有主流分配器。
-6. [Ask HN：怎样才能不让自己变笨？](https://www.health100.com/phr_privacy_policy) — 10 hours ago · 366 points
-   - 高热度讨论帖，网友交流在信息过载与 AI 时代如何保持思考能力。
-7. [LLM 时代的 Go 语言贡献](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) — 9 hours ago · 367 points
-   - Go 官方博客谈大模型时代 Go 项目的贡献方式与生态变化。
-8. [引入 Anthropic 与 OpenAI 的 SDK 让我的 Go 二进制大了 75 MB](https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/) — 5 hours ago · 109 points
-   - 作者实测把两家 SDK 打进 Go 程序后二进制体积暴增 75 MB 的吐槽与分析。
-9. [Pwned Rewind](https://swissmakers.ch/en/shell-history-atuin/) — 3 hours ago · 37 points
-   - 一篇 HN 热帖（安全/回忆向）。
-10. [ZRuby：用 Zig 写的 Ruby 实现](https://www.usatoday.com/story/entertainment/movies/2026/12/12/al-leong-lethal-weapon-death/93209494007/) — 3 hours ago · 31 points
-   - 用 Zig 语言实现的 Ruby 解释器项目。
+1. [电视固件是否被刻意优化以不正当通过评测？](https://www.youtube.com/watch?v=1Lka-hNXP74) — 7 hours ago · 535 points
+   - 一则讨论质疑电视厂商是否针对评测优化固件，从而以不正当方式通过测试。
+2. [不是我想吹牛，但我解决了课堂手机问题](https://jaywamsted.substack.com/p/i-dont-want-to-brag-but-i-solved) — 2 hours ago · 134 points
+   - 一位作者分享自己解决课堂上学生使用手机问题的做法。
+3. [研究员因苹果未回应公开iOS零日漏洞](https://github.com/lostfnm/hotd0g) — 15 hours ago · 2071 points
+   - 一名研究员在未收到苹果回应后，公开了iOS零日漏洞。
+4. [AI 攻击工具正对技术债发出追加保证金通知](https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/) — 4 hours ago · 146 points
+   - 标题以金融隐喻指出：AI 攻击工具正迫使企业为长期积累的技术债集中付出代价。
+5. [OpenPilot 1.0](https://blog.comma.ai/openpilot1.0/) — 12 hours ago · 778 points
+   - Hacker News 上出现 OpenPilot 1.0 条目，原帖未提供摘要说明。
+6. [隐私与安全声明：Health100 个人健康记录隐私政策](https://www.health100.com/phr_privacy_policy) — 10 hours ago · 366 points
+   - 该页面为 Health100 个人健康记录服务的隐私与安全声明及隐私政策说明。
+7. [Gemini 决策 2](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) — 9 hours ago · 367 points
+   - 该条目未提供摘要，标题指向 Gemini 相关的决策内容（第 2 部分）。
+8. [用 LLM 实现快得多的无损压缩](https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/) — 5 hours ago · 109 points
+   - 文章介绍一种借助大语言模型实现的无损压缩方法，速度大幅提升。
+9. [“神奇”的 Shell 历史记录工具：Atuin](https://swissmakers.ch/en/shell-history-atuin/) — 3 hours ago · 37 points
+   - 介绍被称为“神奇”的 Shell 历史记录工具 Atuin。
+10. [好莱坞“被杀最多”的Al Leong去世，享年74岁](https://www.usatoday.com/story/entertainment/movies/2026/12/12/al-leong-lethal-weapon-death/93209494007/) — 3 hours ago · 31 points
+   - 以在好莱坞影片中频繁出演“被杀”角色而闻名的Al Leong去世，享年74岁。
 
 ### GitHub Trending（10 条）
-1. [BitterSecurity/Decepticon——红队自主黑客智能体](https://github.com/BitterSecurity/Decepticon) — Today · 16,757 stars
-   - 面向红队演练的自主渗透/攻击智能体项目，登上 GitHub 趋势榜。
-2. [heygen-com/hyperframes——开源 AI 视频编辑器](https://github.com/heygen-com/hyperframes) — Today · 107,392 stars
-   - HeyGen 开源：用 Claude Code、Codex 或免费 Studio 应用编辑/重制任何视频，写 HTML 渲染 MP4。
-3. [NousResearch/hermes-agent——随你成长的智能体](https://github.com/NousResearch/hermes-agent) — Today · 273,217 stars
-   - Nous Research 的 agent 项目，趋势榜高星。
-4. [horizon-rust/horizon——用 Rust 重写的 Minecraft 26.3](https://github.com/horizon-rust/horizon) — Today · 14,268 stars
-   - 用 Rust 重写 Minecraft 的项目。
-5. [twobirdsfly/Hentai-Park——跨平台成人内容聚合客户端](https://github.com/twobirdsfly/Hentai-Park) — Today · 17,891 stars
-   - 跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、离线下载等。
-6. [obra/superpowers——可用的智能体技能框架与开发方法论](https://github.com/obra/superpowers) — Today · 338,766 stars
-   - 面向编码 agent 的 skills 框架与软件开发方法论，趋势榜超高星。
-7. [mksglu/context-mode——把工具输出挡在上下文窗口之外的本地插件](https://github.com/mksglu/context-mode) — Today · 41,412 stars
-   - 本地免费插件：用沙箱 + SQLite FTS5 检索，把工具输出移出 agent 上下文窗口，号称减少 99% 上下文字节，兼容 Claude Code/Codex/OpenCode 等。
-8. [shiyu-coder/Kronos——金融市场「语言」基础模型](https://github.com/shiyu-coder/Kronos) — Today · 49,571 stars
-   - 面向金融市场的时序基础模型 Kronos。
-9. [mattpocock/skills——给真正工程师的 Skills](https://github.com/mattpocock/skills) — Today · 348,695 stars
-   - 来自作者 .agents 目录的编码 agent skills 集合。
-10. [danieldaeschle/rusty-teams——原生 Microsoft Teams 聊天客户端](https://github.com/danieldaeschle/rusty-teams) — Today · 2,071 stars
-   - 用 Rust 写的快速原生 Teams 客户端。
+1. [Decepticon：面向红队的自主黑客智能体](https://github.com/BitterSecurity/Decepticon) — Today · 16,757 stars
+   - GitHub 热门项目 Decepticon 由 BitterSecurity 推出，定位为面向红队测试的自主黑客智能体。
+2. [HeyGen 开源 hyperframes：AI 视频编辑器](https://github.com/heygen-com/hyperframes) — Today · 107,392 stars
+   - 可用 Claude Code、Codex 或免费 Studio 应用编辑素材、创作视频，写 HTML 渲染 MP4。
+3. [NousResearch/hermes-agent：与你共同成长的智能体](https://github.com/NousResearch/hermes-agent) — Today · 273,217 stars
+   - NousResearch 在 GitHub 上发布 hermes-agent 项目，定位为随用户一同成长的智能体。
+4. [horizon：用Rust重写的Minecraft 26.3](https://github.com/horizon-rust/horizon) — Today · 14,268 stars
+   - GitHub 热门项目 horizon 用 Rust 重写了 Minecraft 26.3。
+5. [Hentai-Park：跨平台成人内容聚合客户端](https://github.com/twobirdsfly/Hentai-Park) — Today · 17,891 stars
+   - 聚合图集、视频、音声、小说与游戏资源，支持统一搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护。
+6. [obra/superpowers：智能体技能框架与开发方法论](https://github.com/obra/superpowers) — Today · 338,766 stars
+   - GitHub 热门项目 obra/superpowers，提供一套智能体技能框架与软件开发方法论。
+7. [context-mode：让工具输出不占代理上下文的本地](https://github.com/mksglu/context-mode) — Today · 41,412 stars
+8. [shiyu-coder/Kronos：金融市场语言的基础模型](https://github.com/shiyu-coder/Kronos) — Today · 49,571 stars
+   - GitHub 热门项目 Kronos，定位为面向金融市场语言的基础模型。
+9. [mattpocock/skills：真正工程师的技能集](https://github.com/mattpocock/skills) — Today · 348,695 stars
+   - GitHub 项目 mattpocock/skills，直接提供作者 .agents 目录中的工程师技能。
+10. [rusty-teams：快速原生 Teams 聊天客户端](https://github.com/danieldaeschle/rusty-teams) — Today · 2,071 stars
+   - 一个快速、原生的 Microsoft Teams 聊天客户端。
 
 ### Lobsters（10 条）
 1. [MNT Research：AI 政策](https://mntre.com/media/reform_md/2026-12-12-mnt-ai-policy.html) — 2026-12-15 · 115 points
-   - 开源硬件公司 MNT 公布其内部/产品 AI 使用政策。
-2. [LLM 时代的 Go 贡献](https://luke8086.dev/neonterm/) — 2026-12-15 · 18 points
-   - Go 官方博客：大模型时代的 Go 贡献（与 HN 同源）。
+   - MNT Research 就 AI 政策作出说明。
+2. [NeonTerm：支持 Unicode 的 DOS 新终端模拟器](https://luke8086.dev/neonterm/) — 2026-12-15 · 18 points
+   - NeonTerm 是一款面向 DOS 的新终端模拟器，支持 Unicode 字符显示。
 3. [Oracle VirtualBox 似乎走到了尽头](https://www.phoronix.com/news/Oracle-VirtualBox-Apparent-End) — 2026-12-14 · 109 points
-   - Phoronix 报道 VirtualBox 的前景黯淡。
-4. [NeonTerm——支持 Unicode 的 DOS 终端模拟器](https://go.dev/blog/llm-era) — 2026-12-14 · 121 points
-   - 一个新的 DOS 终端模拟器，支持 Unicode。
+   - 一篇讨论指出，Oracle VirtualBox 的发展似乎已走到尽头。
+4. [LLM 时代的 Go 语言贡献](https://go.dev/blog/llm-era) — 2026-12-14 · 121 points
+   - 一篇讨论在 LLM 时代参与 Go 语言贡献相关话题的文章。
 5. [构建一个查询系统](https://bal-e.org/speed/krabby/2026/building-a-query-system/) — 2026-12-15 · 26 points
-   - 一篇讲查询系统/搜索引擎实现细节的博客。
-6. [我早就有 OpenSSH 了](https://www.freebsd.org/releases/15.2R/relnotes/) — 2026-12-15 · 35 points
-   - 一篇关于 SSH 使用与安全实践的文章。
-7. [FreeBSD 15.2 发布](https://it-notes.dragas.net/2026/12/14/i-already-had-openssh/) — 2026-12-15 · 38 points
-   - FreeBSD 15.2 官方发行说明。
-8. [No home](https://www.youtube.com/watch?v=1Lka-hNXP74) — 2026-12-15 · 26 points
-   - Ethan Marcotte 的随感文章（热议）。
-9. [No home](http://www.p01.org/T%2B973/) — 2026-12-15 · 14 points
-   - Ethan Marcotte 的随感文章（热议）。
-10. [T+973 by p01](https://bettersoftwareconference.com) — 2026-12-15 · 11 points
-   - Lobsters 技术随笔。
+   - 一篇关于构建查询系统的技术分享文章。
+6. [FreeBSD 15.2](https://www.freebsd.org/releases/15.2R/relnotes/) — 2026-12-15 · 35 points
+   - FreeBSD 15.2 版本的相关消息。
+7. [我已经有 OpenSSH 了](https://it-notes.dragas.net/2026/12/14/i-already-had-openssh/) — 2026-12-15 · 38 points
+   - 标题意为“我已经有 OpenSSH 了”，原文未附摘要。
+8. [电视固件是否被刻意优化以不正当通过评测？](https://www.youtube.com/watch?v=1Lka-hNXP74) — 2026-12-15 · 26 points
+   - 一则讨论质疑电视厂商是否针对评测优化固件，从而以不正当方式通过测试。
+9. [p01 的 T+973](http://www.p01.org/T%2B973/) — 2026-12-15 · 14 points
+   - Lobsters 上由 p01 发布的条目，标题为 T+973，未附摘要内容。
+10. [Better Software 大会 2026](https://bettersoftwareconference.com) — 2026-12-15 · 11 points
+   - 关于 2026 年 Better Software 大会的资讯。
 
 ### Dev.to（10 条）
-1. [没人聊的开发者日常无聊部分](https://dev.to/thethirdcup/nobody-talks-about-the-boring-parts-of-being-a-developer-fk3) — 2026-12-15 · 79 reactions
-   - 聊聊软件开发里那些不性感却绕不开的枯燥工作。
-2. [本周 DEV 精选 Top 7](https://dev.to/devteam/top-7-featured-dev-posts-of-the-week-3d91) — 2026-12-15 · 71 reactions
-   - DEV 编辑部每周挑选的 7 篇好文。
-3. [📚 年终换书：分享你爱的书！](https://dev.to/hemapriya_kanagala/year-end-book-exchange-share-the-books-you-love-c4d) — 2026-12-15 · 108 reactions
-   - 社区年终互推书单活动。
-4. [我对自家 AWS AI SRE 测了 40 次提示注入攻击，12 次成功，然后修好了](https://dev.to/thethirdcup/the-third-cup-has-a-new-door-now-on-github-30he) — 2026-12-16 · 55 reactions
-   - 作者对只读 AWS AI SRE 做提示注入红队测试，12/40 成功，随后修复并量化效果。
-5. [一年前我问的问题至今无人能答：代码自动化了，但谁来理解系统？](https://dev.to/marcosomma/i-ask-this-question-1-year-ago-and-still-no-one-is-able-to-answer-it-we-automated-writing-code-4cgb) — 2026-12-15 · 15 reactions
-   - 关于 AI 写代码之后「谁能理解整个系统」的反思。
-6. [我厌倦了 Mac 壁纸，把桌面变成了实时终端](https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl) — 2026-12-15 · 27 reactions
-   - 作者的 Mac 桌面改造：把桌面变成实时终端。
-7. [按设计如此：丢弃了过多的 CSS 规则](https://dev.to/ingosteinke/works-as-designed-discarding-too-much-of-a-css-rule-3e3o) — 2026-12-15 · 31 reactions
-   - 一篇重读 CSS 规范细节的技术随笔。
-8. [Third Cup：我的 AI 靠「跳过测试」修好了测试](https://dev.to/thethirdcup/the-third-cup-my-ai-fixed-the-test-by-skipping-it-51o5) — 2026-12-15 · 63 reactions
-   - AI 改测试的荒诞案例：让警告消失最简单的办法是关掉警告。
-9. [在 4 GB 显存的笔记本 GPU 上用 Gemma 4 跑 Strands Agents Hello World](https://dev.to/gde/how-do-you-diagnose-a-headless-cypress-session-that-never-reaches-a-test-43d3) — 2026-12-15 · 17 reactions
-   - 在低显存笔记本 GPU 上跑 agent 框架的最小示例。
-10. [SatisCode：简单的新手友好 IDE](https://dev.to/johnnylemonny/your-react-compiler-is-opting-out-and-not-telling-you-3ckl) — 2026-12-15 · 21 reactions
-   - 面向初学者的 IDE 项目。
+1. [没人谈论开发者工作中那些无聊的部分](https://dev.to/thethirdcup/nobody-talks-about-the-boring-parts-of-being-a-developer-fk3) — 2026-12-15 · 79 reactions
+   - 我们常谈软件开发中令人兴奋的部分，却很少提及开发者工作中枯燥的日常。
+2. [本周 DEV 精选 7 篇热门文章](https://dev.to/devteam/top-7-featured-dev-posts-of-the-week-3d91) — 2026-12-15 · 71 reactions
+   - DEV 编辑团队本周亲手挑选的 7 篇最喜爱的社区文章精选。
+3. [📚 年终换书活动：分享你喜爱的书！](https://dev.to/hemapriya_kanagala/year-end-book-exchange-share-the-books-you-love-c4d) — 2026-12-15 · 108 reactions
+   - 年终将至，一起来交换书籍推荐吧❤️ 你最喜欢的一本书是？
+4. [第三杯咖啡开了新门：现已上线 GitHub ☕](https://dev.to/thethirdcup/the-third-cup-has-a-new-door-now-on-github-30he) — 2026-12-16 · 55 reactions
+   - 名为 The Third Cup 的项目现已发布到 GitHub，摘要未透露更多细节。
+5. [我们自动化了写代码，但谁来理解这个系统？](https://dev.to/marcosomma/i-ask-this-question-1-year-ago-and-still-no-one-is-able-to-answer-it-we-automated-writing-code-4cgb) — 2026-12-15 · 15 reactions
+   - 作者沉默观察数月后，对自动化写代码的演进提出一些思考。
+6. [AWS AI SRE 遭40种提示注入攻击：12种成功，已修复](https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl) — 2026-12-15 · 27 reactions
+   - 对只读 AWS AI SRE 实测40种提示注入，12种可操纵根因；修复后降至0/40，且无延迟增加。
+7. [按设计如此：丢弃了过多 CSS 规则](https://dev.to/ingosteinke/works-as-designed-discarding-too-much-of-a-css-rule-3e3o) — 2026-12-15 · 31 reactions
+   - 作者重温旧知识：CSS 规则被丢弃得过多，而这其实是按设计如此。
+8. [第三杯：我的 AI 靠跳过测试“修好”了它](https://dev.to/thethirdcup/the-third-cup-my-ai-fixed-the-test-by-skipping-it-51o5) — 2026-12-15 · 63 reactions
+   - 有时让警告消失的最简单办法是关掉警告，而不是修复问题本身。
+9. [如何诊断始终无法进入测试的无头 Cypress 会话？](https://dev.to/gde/how-do-you-diagnose-a-headless-cypress-session-that-never-reaches-a-test-43d3) — 2026-12-15 · 17 reactions
+   - Cypress 接受运行损坏 spec 的命令并以退出码 0 结束，但无头会话始终未进入测试，该如何诊断？
+10. [React Compiler 悄悄放弃优化却不告诉你](https://dev.to/johnnylemonny/your-react-compiler-is-opting-out-and-not-telling-you-3ckl) — 2026-12-15 · 21 reactions
+   - React Compiler 会跳过无法证明安全的组件，构建却依然通过；本文介绍如何找出这些静默放弃并让 CI 报错。
 
 ### Product Hunt（10 条）
-1. [Sakana Code](https://www.producthunt.com/products/vilog) — 2026-12-14T11:52:54-08:00 · Top Product
-   - Product Hunt 当日 Top 产品：Sakana Code。
-2. [Stack Overflow for Agents](https://www.producthunt.com/products/typeset) — 2026-12-11T03:44:56-08:00 · Top Product
-   - 面向 AI agent 的「Stack Overflow」问答/知识库产品。
-3. [CtrlOps 2.0](https://www.producthunt.com/products/staysecure-2) — 2026-12-14T13:20:47-08:00 · Top Product
-   - Product Hunt 上榜产品 CtrlOps 2.0。
-4. [Klex Bots](https://www.producthunt.com/products/tiun-2) — 2026-11-24T05:27:09-08:00 · Top Product
-   - Product Hunt 上榜产品 Klex Bots。
-5. [Tabbit](https://www.producthunt.com/products/animaker) — 2026-12-11T00:05:38-08:00 · Top Product
-   - Product Hunt 上榜产品 Tabbit。
-6. [Aglit AI](https://www.producthunt.com/products/mailcheap-3) — 2026-12-06T10:00:52-08:00 · Top Product
-   - Product Hunt 上榜产品 Aglit AI。
-7. [VILOG](https://www.producthunt.com/products/yoob) — 2026-12-08T08:10:47-08:00 · Top Product
-   - Product Hunt 上榜产品 VILOG。
-8. [RSCode](https://www.producthunt.com/products/notarity) — 2026-12-13T06:06:20-08:00 · Top Product
-   - Product Hunt 上榜产品 RSCode。
-9. [RSCode](https://www.producthunt.com/products/stack-overflow) — 2026-12-14T22:28:36-08:00 · Top Product
-   - Product Hunt 上榜产品 RSCode。
-10. [Skydive in ChatGPT](https://www.producthunt.com/products/proxyrouter) — 2026-12-13T07:25:53-08:00 · Top Product
-   - ChatGPT 内的 Skydive（实时语音电脑操作）体验。
+1. [VILOG](https://www.producthunt.com/products/vilog) — 2026-12-14T11:52:54-08:00 · Top Product
+   - Product Hunt 上发布的产品 VILOG，暂无更多介绍信息。
+2. [SciSpace API](https://www.producthunt.com/products/typeset) — 2026-12-11T03:44:56-08:00 · Top Product
+   - SciSpace API 在 Product Hunt 上发布，暂无更多功能说明。
+3. [Rook-1](https://www.producthunt.com/products/staysecure-2) — 2026-12-14T13:20:47-08:00 · Top Product
+   - Product Hunt 上名为 Rook-1 的产品，暂无更多介绍信息。
+4. [tiun Revenue Agent：收入代理产品](https://www.producthunt.com/products/tiun-2) — 2026-11-24T05:27:09-08:00 · Top Product
+   - Product Hunt 上线的 tiun Revenue Agent，一款收入代理类产品，摘要未提供更多功能说明。
+5. [Animaker 推出 Agent Max](https://www.producthunt.com/products/animaker) — 2026-12-11T00:05:38-08:00 · Top Product
+   - Animaker 发布 Agent Max，摘要未提供更多细节。
+6. [MailCheap](https://www.producthunt.com/products/mailcheap-3) — 2026-12-06T10:00:52-08:00 · Top Product
+   - MailCheap 在 Product Hunt 上亮相，具体功能与定价信息尚未公布。
+7. [Yoob](https://www.producthunt.com/products/yoob) — 2026-12-08T08:10:47-08:00 · Top Product
+   - Product Hunt 上线的产品 Yoob，暂无更多介绍信息。
+8. [notarity](https://www.producthunt.com/products/notarity) — 2026-12-13T06:06:20-08:00 · Top Product
+   - Product Hunt 上亮相的新产品 notarity，暂无更多介绍信息。
+9. [面向 Agent 的 Stack Overflow](https://www.producthunt.com/products/stack-overflow) — 2026-12-14T22:28:36-08:00 · Top Product
+   - Product Hunt 上线的一款产品，定位为面向 AI Agent 的 Stack Overflow。
+10. [ProxyRouter](https://www.producthunt.com/products/proxyrouter) — 2026-12-13T07:25:53-08:00 · Top Product
+   - Product Hunt 上发布的产品 ProxyRouter，目前暂无更多介绍信息。
 
 ### InfoQ 中文（10 条）
 1. [从 AI IDE 到 Agentic 工程系统，Kiro 如何拓展软件开发的边界？](https://www.infoq.cn/article/vOkNcFG8lbkdHfploH26?utm_source=rss&utm_medium=article) — Wed, 16 Dec 2026 14:17:37 GMT
@@ -1030,48 +1029,48 @@
 ## 国际
 
 ### BBC Top News（10 条）
-1. [英国大使涉特朗普备忘录泄露，唐宁街启动调查](https://www.bbc.co.uk/news/videos/ck879z5r53jeo?at_medium=RSS&at_campaign=rss) — Wed, 16 Dec 2026 06:05:32 GMT
-   - 《泰晤士报》披露英国驻华盛顿大使发给首相 Andy Burnham 的一份备忘录细节后，唐宁街 10 号宣布调查。
-2. [杀害 Henry Nowak 的凶手之母将于 1 月 9 日被遣返](https://www.bbc.co.uk/news/articles/cqdjvv8zgrzdo?at_medium=RSS&at_campaign=rss) — Tue, 15 Dec 2026 22:00:03 GMT
-   - Kiran Kaur 被告知将于 1 月 9 日被遣返。
-3. [特朗普同意在 BBC 诽谤诉讼中宣誓作证](https://www.bbc.co.uk/news/articles/cmwy943w1dryo?at_medium=RSS&at_campaign=rss) — Tue, 15 Dec 2026 22:17:57 GMT
-   - 双方律师达成协议，特朗普预计 1 月 19 日起接受庭外质询。
-4. [视频：俄乌大规模换俘，人群跨过边境](https://www.bbc.co.uk/news/articles/cqkgr5yeze9po?at_medium=RSS&at_campaign=rss) — Wed, 16 Dec 2026 05:53:15 GMT
-   - 周二约 1000 名被俘人员交换，未来几天预计还有更多。
-5. [温莎城堡办「无声迪斯科」，查尔斯国王呼吁关怀孤独者](https://www.bbc.co.uk/news/articles/cmzx9l1l6191o?at_medium=RSS&at_campaign=rss) — Tue, 15 Dec 2026 22:01:19 GMT
-   - 查尔斯国王称圣诞节期间会有太多人感到孤立与孤独。
-6. [Anthropic：人类已无法跟上 AI 步伐的临界点已经到来](https://www.bbc.co.uk/news/articles/cjx2r3pppwgwo?at_medium=RSS&at_campaign=rss) — Wed, 16 Dec 2026 00:07:01 GMT
-   - Anthropic 联合创始人 Jack Clark 称长期被预测的「奇点」已经开始。
-7. [诱骗团伙受害者「被起诉而非被保护」，调查听证会披露](https://www.bbc.co.uk/news/articles/cw143dyg47m4o?at_medium=RSS&at_campaign=rss) — Wed, 16 Dec 2026 00:16:03 GMT
-   - 一名诱骗团伙受害者称自己遭受的侵害次数多到数不清。
-8. [Sainsbury's 遭数据泄露，连环网络事件持续](https://www.bbc.co.uk/news/articles/c3rrgyz9gj4qo?at_medium=RSS&at_campaign=rss) — Wed, 16 Dec 2026 06:09:13 GMT
-   - 犯罪分子疑似通过其 Food to Order 网站窃取姓名、电话、邮箱与住址。
-9. [圣诞前的伦敦地铁罢工在谈判后取消](https://www.bbc.co.uk/news/articles/cq1436k00yvlo?at_medium=RSS&at_campaign=rss) — Tue, 15 Dec 2026 18:02:43 GMT
-   - 工会与资方谈判后，原定圣诞前的 Tube 罢工取消。
-10. [看达·芬奇《最后的晚餐》将更容易，但更贵](https://www.bbc.co.uk/news/articles/cvkg5k91lj10o?at_medium=RSS&at_campaign=rss) — Wed, 16 Dec 2026 04:54:22 GMT
-   - 《最后的晚餐》参观安排放宽但票价上调。
+1. [观看：Burnham谈BBC在“虚假信息时代”的重要性](https://www.bbc.co.uk/news/videos/ck879z5r53jeo?at_medium=RSS&at_campaign=rss) — Wed, 16 Dec 2026 06:05:32 GMT
+   - 英国首相与政治编辑Chris Mason讨论政府向家庭征收“普遍费用”以资助BBC的计划。
+2. [西汉姆联股东大卫·沙利文遭12名女性新性不当指控](https://www.bbc.co.uk/news/articles/cqdjvv8zgrzdo?at_medium=RSS&at_campaign=rss) — Tue, 15 Dec 2026 22:00:03 GMT
+   - 这些女性指控这位亿万富翁商人性侵和掠夺性行为，他否认这些指控。
+3. [英国首相府就驻美大使特朗普备忘录泄露展开调查](https://www.bbc.co.uk/news/articles/cmwy943w1dryo?at_medium=RSS&at_campaign=rss) — Tue, 15 Dec 2026 22:17:57 GMT
+   - 《泰晤士报》披露了华盛顿大使致首相 Andy Burnham 的一份备忘录细节。
+4. [特朗普结束G20峰会：称普京想达成协议，泽连斯基不想](https://www.bbc.co.uk/news/articles/cqkgr5yeze9po?at_medium=RSS&at_campaign=rss) — Wed, 16 Dec 2026 05:53:15 GMT
+   - 为期两天的迈阿密特朗普高尔夫度假村峰会落幕，乌克兰战争主导讨论，AI监管进展甚微。
+5. [哈里与梅根分享圣诞贺卡，阿奇和莉莉贝特在家中出镜](https://www.bbc.co.uk/news/articles/cmzx9l1l6191o?at_medium=RSS&at_campaign=rss) — Tue, 15 Dec 2026 22:01:19 GMT
+   - 这对夫妇的婚礼摄影师Chris Allerton在他们英国的新家拍摄了这张圣诞照片。
+6. [美国移民执法人员因枪杀Alex Pretti被控谋杀](https://www.bbc.co.uk/news/articles/cjx2r3pppwgwo?at_medium=RSS&at_campaign=rss) — Wed, 16 Dec 2026 00:07:01 GMT
+   - 边境巡逻队员Jesus Ochoa因枪杀美国公民Pretti面临两项谋杀指控，该事件引发全国抗议。
+7. [乐购计划用无人机配送食品杂货](https://www.bbc.co.uk/news/articles/cw143dyg47m4o?at_medium=RSS&at_campaign=rss) — Wed, 16 Dec 2026 00:16:03 GMT
+   - 若试验获批，这可能成为无人机配送更广泛应用的重要一步。
+8. [动荡考验黎巴嫩政府解除真主党武装的承诺](https://www.bbc.co.uk/news/articles/c3rrgyz9gj4qo?at_medium=RSS&at_campaign=rss) — Wed, 16 Dec 2026 06:09:13 GMT
+   - 对峙核心是长期分裂该国的问题：真主党的武器库，以及谁有权持有武器。
+9. [Anthropic：人类已开始跟不上AI步伐](https://www.bbc.co.uk/news/articles/cq1436k00yvlo?at_medium=RSS&at_campaign=rss) — Tue, 15 Dec 2026 18:02:43 GMT
+   - Anthropic联合创始人Jack Clark称，AI界长期预测的所谓“奇点”已经开始。
+10. [《末日》遭末日：影评人狠批漫威复仇者重聚](https://www.bbc.co.uk/news/articles/cvkg5k91lj10o?at_medium=RSS&at_campaign=rss) — Wed, 16 Dec 2026 04:54:22 GMT
+   - 影评人质疑这部漫威多元宇宙跨界大片是否是该系列史上最差电影。
 
 ### Reuters (Google News fallback)（10 条）
-1. [独家：泽连斯基称若俄罗斯停止战争，他准备让位](https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRmxWYUVNWUZ3Y19aTFBiSVZBREh5cUVKT0hzUkI4WkJhQnh1eExncnp5Tm5POW40N1kzR3RfbjlRcEVZVWVYRzRGbXdtRVJkendfWGRmN1hucGdrZ19DS05jcm9TandMZTRHVmdab0Zwa1FpQ19VSmllR0NWVHNCZ0tZMlNaTDdObnFsREU1ZDRJMGV2TGo0d0M0MTNpUHl0LXRsb09xYmVweGM?oc=5) — Wed, 16 Dec 2026 05:51:33 GMT
-   - 路透独家专访：泽连斯基表示如俄方停战，他愿辞去总统职务。
-2. [美国边境巡逻队员因 Alex Pretti 被杀案被控谋杀](https://news.google.com/rss/articles/CBMiqgFBVV95cUxNUHdFVG9ram1mLVBaOVQ2b1RBd2g4YkRLSFR6VzhNMklHU1gzSXBneVl3Q19jWS1ISUFnSXNfTzFqWG1iME9yS0h4WDBYZUVLYVhIbHFzTmhrei0xX0VSWjdVV1M4NHNNcy1EUVM1a0FTUm8tSDBKZWExSGdmU3B4M3NUM3FsQkJjRVNQME56NzVUc0JsZUp4QlMzbGNHd1dVV3ZZYy11NXFFdw?oc=5) — Wed, 16 Dec 2026 06:36:58 GMT
-   - 美国边境巡逻队员因 Alex Pretti 遇害案被控谋杀。
-3. [美国开除涉嫌工时造假的空中交通管制员](https://news.google.com/rss/articles/CBMiwgFBVV95cUxObVgzVVpEb2h5QTVYeTc2TDduU1Z0U1F3Z2tvcmg4LVNEcjZ1REtYVHNkUU81VjhXMDh0STBvTUlvU21nTHByLVNmLU9yQVNEc2RXeFVsTVRWSHlGb1RyUHhOamhNdG54LWVneFVOWWtMX3ZzWk1KTnd3ZXBsQWV3cFlSMVRGSnozN2lzWnIzdTZCMFdEdmpJbHF5bGYxRHpadGRaVWxiQVRfeEp1NjIxRG1Sd1gyYlljWk1fZGl2dktWQQ?oc=5) — Wed, 16 Dec 2026 06:36:41 GMT
-   - 美国方面解雇了涉嫌虚报工时的空管人员。
-4. [多家大型广播公司敦促上诉法院重审 NFL「Sunday Ticket」判决](https://news.google.com/rss/articles/CBMiswFBVV95cUxQTWhDQ0lzWEVKbF9GejJNQ1hCVEFzRk5HbWp5cDByVzFac3p4ejExWGdzSmJvbXdyVS1idnlnM2g5ODE2bWR2b2NoMzFQelBWV2huNGpMTDV5QXJ3UEl1M1Z1VjhUczd2ODZIeVI3WGdnWi1SeTByVFdhYTVoaXkzQ01vb2ZqbWp6ZUVBNHdqS3FIYVJGSTMxaUJzU09ta2lDdkpKbEt2SlRNd2lpNmx3X0RuNA?oc=5) — Wed, 16 Dec 2026 03:32:02 GMT
-   - 主要广播公司请求上诉法院重新审理 NFL Sunday Ticket 案。
-5. [AI 公司称俄罗斯企业用 AI 诱骗外国男性赴乌参战](https://news.google.com/rss/articles/CBMivwFBVV95cUxQVnBtMzByLUtEeUl5eDZ1NURRUlgxeFdOdEJqUldSNDVZVDlkbEFUNkpneUE4aHU4bW1INHRkNnliZF96SFBsZW9IV01EY1BBbWVWeDY4bnN1M0wxaDJnalY0YkZqWVBFcFNBaWEtamd2dTVVU05QcTJuN042RGpoMjdlRFJXNkpFdzhQOHV3YjFoS1p3WjRGaXF5cXpCSzg1Z3JwNzRuR2NsTXhhRjBhUnYwUVpzQlQyRURzc0g1MA?oc=5) — Wed, 16 Dec 2026 03:16:33 GMT
-   - 多家 AI 公司称俄企利用 AI 诱导外国男性到乌克兰作战。
-6. [《泰晤士报》：英方备忘录称特朗普更像「愤怒的小鸟」而不是「跛脚鸭」](https://news.google.com/rss/articles/CBMivwFBVV95cUxNaEJPNzhkaF9XWFFDQXQ0R1JBcDZPS0tudV9JOGZpcTJlLXRRb21jM1lmYWRsbFlXR1UxZUlFZjQ3czhnR3ZFOTFTdHdXQUdfMFVBQW56R1UySXJlNDJGVXk0cXBpcXhXWnQ5UFNhODJiOXhfRDB1SXNBdFByZHZhaENCanVJWE9nMFlMUThfMFNoSXFFMzdjdFNEX1dvREJWX3BtMkJ0dXVXX19JZHBBSEFTeGVmNUo3UlN4OEViZw?oc=5) — Wed, 16 Dec 2026 05:17:48 GMT
-   - 英方备忘录形容特朗普「更像愤怒的小鸟而非跛脚鸭」，泰晤士报报道。
-7. [特朗普在 G20 否决全球 AI 规则，习近平与欧洲呼吁合作](https://news.google.com/rss/articles/CBMisAFBVV95cUxOYXZMNVZjcG9RdVl5d2ZReHliaTU4QWZ6bFp0Umk1dlVjRXZCTTFpOEhwVXRXYmdEX1V6YVVvLXp3eXRtSjBNNjZsd0RjVHRVUThULUd0QjFXd1FsbFNVWTFaRDJSOW4tN2U2RGdQVDBiaXlsV1luZE01SGhwaXhwNEdTM2N2N0xldXVMMTY1alFfMk9ERnpVVWFxc0tXaEhfaDREcU1UcXpNWm5zNUVaRg?oc=5) — Wed, 16 Dec 2026 04:32:51 GMT
-   - G20 上特朗普拒绝全球 AI 规则，习近平与欧洲领导人呼吁合作。
-8. [Grail 的 Galleri 成为首个获美国批准的多癌种血液检测](https://news.google.com/rss/articles/CBMiwgFBVV95cUxNeElQTy1xX1c2RFNwR3JmYVZfZDhWSzI5c09mX0RtanNMUGF6R0d1aG1wdmNORzZRa3ZhdFlYcmF3dXhGQlBERmhmQ2VvWm1lRVpyUm1DYi0yZGVLZjRDNmlnbjhEal96MFQxNHd0bl9WaWxaQWpSNFFwRnZuMDd2V0ltWXZjUWN5UXhEZmw2c21TZHpLcGZwcHh2dWFoVko2a20xSU5vNGFIRG90NHJYcFk5UFB4UzNaSUVfZm1JTTlpZw?oc=5) — Wed, 16 Dec 2026 05:50:35 GMT
-   - Grail 的 Galleri 多癌早筛血检获美国批准，为全球首个。
-9. [Grail 的 Galleri 成为首个获美国批准的多癌种血液检测](https://news.google.com/rss/articles/CBMigwFBVV95cUxNU2ppajdSUU5uUWVjcVFwNUp4M0p6XzEzQU9QRmFkSzlfajZxY3dNOWg4Rmxlbzl4YXNsZlZaT2RLTkRLLVFIaEt0OGR3LWRxVTRTS0U5TVdTenZPdF9oZ1d5VHhFS0pOWk15S08yMEdGd3NCMHo3NGhFUlFYak9veVdkSQ?oc=5) — Wed, 16 Dec 2026 03:54:05 GMT
-   - Galleri 多癌早筛血检获 FDA 批准。
-10. [美军士兵作证称以为押注马杜罗下台的 Polymarket 赌局合法](https://news.google.com/rss/articles/CBMilwFBVV95cUxNRzFmcW5ReEdUZGVLa0lmQ2M3VkdBNVNMbWRFbElVdU5kSVlJODcwbjdEUElyWm9QT3FkUktsQ0JGUXl1UTVfaGdtVEY1Z3JfbXVhVm9lQWhTVTVGdm9zYlFLUjJuWjRGRTBUQllzSEFUbm5fN0hMNHk1cmRtX1dnNVdyX1QzYUw3UW11elRILUkxS3hlX21V?oc=5) — Wed, 16 Dec 2026 05:00:51 GMT
-   - 一名美军士兵在庭上称以为在 Polymarket 上押注马杜罗下台合法。
+1. [法国抗议浪潮中“低薪陷阱”如何助长愤怒](https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRmxWYUVNWUZ3Y19aTFBiSVZBREh5cUVKT0hzUkI4WkJhQnh1eExncnp5Tm5POW40N1kzR3RfbjlRcEVZVWVYRzRGbXdtRVJkendfWGRmN1hucGdrZ19DS05jcm9TandMZTRHVmdab0Zwa1FpQ19VSmllR0NWVHNCZ0tZMlNaTDdObnFsREU1ZDRJMGV2TGo0d0M0MTNpUHl0LXRsb09xYmVweGM?oc=5) — Wed, 16 Dec 2026 05:51:33 GMT
+   - 路透社报道，法国抗议活动中，“低薪陷阱”如何加剧民众的愤怒情绪。
+2. [中美贸易摩擦持续，中国以优势姿态迈入2027年](https://news.google.com/rss/articles/CBMiqgFBVV95cUxNUHdFVG9ram1mLVBaOVQ2b1RBd2g4YkRLSFR6VzhNMklHU1gzSXBneVl3Q19jWS1ISUFnSXNfTzFqWG1iME9yS0h4WDBYZUVLYVhIbHFzTmhrei0xX0VSWjdVV1M4NHNNcy1EUVM1a0FTUm8tSDBKZWExSGdmU3B4M3NUM3FsQkJjRVNQME56NzVUc0JsZUp4QlMzbGNHd1dVV3ZZYy11NXFFdw?oc=5) — Wed, 16 Dec 2026 06:36:58 GMT
+   - 路透社报道，中美贸易紧张持续，中国以更有利地位进入2027年。
+3. [Eutelsat CEO：欧盟 Starlink 竞品将提供 Starshield 替代方案](https://news.google.com/rss/articles/CBMiwgFBVV95cUxObVgzVVpEb2h5QTVYeTc2TDduU1Z0U1F3Z2tvcmg4LVNEcjZ1REtYVHNkUU81VjhXMDh0STBvTUlvU21nTHByLVNmLU9yQVNEc2RXeFVsTVRWSHlGb1RyUHhOamhNdG54LWVneFVOWWtMX3ZzWk1KTnd3ZXBsQWV3cFlSMVRGSnozN2lzWnIzdTZCMFdEdmpJbHF5bGYxRHpadGRaVWxiQVRfeEp1NjIxRG1Sd1gyYlljWk1fZGl2dktWQQ?oc=5) — Wed, 16 Dec 2026 06:36:41 GMT
+   - Eutelsat CEO 表示，欧盟对标 Starlink 的卫星网络将提供 Starshield 的替代选择。
+4. [州长称TSMC选址得州建226亿美元芯片园区](https://news.google.com/rss/articles/CBMiswFBVV95cUxQTWhDQ0lzWEVKbF9GejJNQ1hCVEFzRk5HbWp5cDByVzFac3p4ejExWGdzSmJvbXdyVS1idnlnM2g5ODE2bWR2b2NoMzFQelBWV2huNGpMTDV5QXJ3UEl1M1Z1VjhUczd2ODZIeVI3WGdnWi1SeTByVFdhYTVoaXkzQ01vb2ZqbWp6ZUVBNHdqS3FIYVJGSTMxaUJzU09ta2lDdkpKbEt2SlRNd2lpNmx3X0RuNA?oc=5) — Wed, 16 Dec 2026 03:32:02 GMT
+   - 得克萨斯州州长表示，TSMC已选定得州建设投资226亿美元的新芯片园区。
+5. [SpaceX 得州 Starbase 测试场发生小火灾，无人受伤](https://news.google.com/rss/articles/CBMivwFBVV95cUxQVnBtMzByLUtEeUl5eDZ1NURRUlgxeFdOdEJqUldSNDVZVDlkbEFUNkpneUE4aHU4bW1INHRkNnliZF96SFBsZW9IV01EY1BBbWVWeDY4bnN1M0wxaDJnalY0YkZqWVBFcFNBaWEtamd2dTVVU05QcTJuN042RGpoMjdlRFJXNkpFdzhQOHV3YjFoS1p3WjRGaXF5cXpCSzg1Z3JwNzRuR2NsTXhhRjBhUnYwUVpzQlQyRURzc0g1MA?oc=5) — Wed, 16 Dec 2026 03:16:33 GMT
+   - SpaceX 报告其得克萨斯州 Starbase 测试场发生一起小规模火灾，无人员受伤。
+6. [独家：与美黑名单浪潮关联公司向字节跳动发运40亿美元服务器](https://news.google.com/rss/articles/CBMivwFBVV95cUxNaEJPNzhkaF9XWFFDQXQ0R1JBcDZPS0tudV9JOGZpcTJlLXRRb21jM1lmYWRsbFlXR1UxZUlFZjQ3czhnR3ZFOTFTdHdXQUdfMFVBQW56R1UySXJlNDJGVXk0cXBpcXhXWnQ5UFNhODJiOXhfRDB1SXNBdFByZHZhaENCanVJWE9nMFlMUThfMFNoSXFFMzdjdFNEX1dvREJWX3BtMkJ0dXVXX19JZHBBSEFTeGVmNUo3UlN4OEViZw?oc=5) — Wed, 16 Dec 2026 05:17:48 GMT
+   - 路透独家：记录显示，与遭美国列入黑名单的浪潮有关联的公司向字节跳动发运了价值40亿美元的服务器。
+7. [台北市长在上海论坛呼吁减少与中国对抗](https://news.google.com/rss/articles/CBMisAFBVV95cUxOYXZMNVZjcG9RdVl5d2ZReHliaTU4QWZ6bFp0Umk1dlVjRXZCTTFpOEhwVXRXYmdEX1V6YVVvLXp3eXRtSjBNNjZsd0RjVHRVUThULUd0QjFXd1FsbFNVWTFaRDJSOW4tN2U2RGdQVDBiaXlsV1luZE01SGhwaXhwNEdTM2N2N0xldXVMMTY1alFfMk9ERnpVVWFxc0tXaEhfaDREcU1UcXpNWm5zNUVaRg?oc=5) — Wed, 16 Dec 2026 04:32:51 GMT
+   - 台北市长在上海论坛上呼吁减少与中国的对抗，路透社报道。
+8. [英伟达CEO黄仁勋承认与外国人有更多往来，消息人士称](https://news.google.com/rss/articles/CBMiwgFBVV95cUxNeElQTy1xX1c2RFNwR3JmYVZfZDhWSzI5c09mX0RtanNMUGF6R0d1aG1wdmNORzZRa3ZhdFlYcmF3dXhGQlBERmhmQ2VvWm1lRVpyUm1DYi0yZGVLZjRDNmlnbjhEal96MFQxNHd0bl9WaWxaQWpSNFFwRnZuMDd2V0ltWXZjUWN5UXhEZmw2c21TZHpLcGZwcHh2dWFoVko2a20xSU5vNGFIRG90NHJYcFk5UFB4UzNaSUVfZm1JTTlpZw?oc=5) — Wed, 16 Dec 2026 05:50:35 GMT
+   - 据路透社援引消息人士称，英伟达CEO黄仁勋承认与外国人有更多往来。
+9. [美联储加息押注升温，金价下跌](https://news.google.com/rss/articles/CBMigwFBVV95cUxNU2ppajdSUU5uUWVjcVFwNUp4M0p6XzEzQU9QRmFkSzlfajZxY3dNOWg4Rmxlbzl4YXNsZlZaT2RLTkRLLVFIaEt0OGR3LWRxVTRTS0U5TVdTenZPdF9oZ1d5VHhFS0pOWk15S08yMEdGd3NCMHo3NGhFUlFYak9veVdkSQ?oc=5) — Wed, 16 Dec 2026 03:54:05 GMT
+   - 路透报道，受美联储加息押注影响，金价走低。
+10. [美国库存下降与航运紧张推动油价反弹](https://news.google.com/rss/articles/CBMilwFBVV95cUxNRzFmcW5ReEdUZGVLa0lmQ2M3VkdBNVNMbWRFbElVdU5kSVlJODcwbjdEUElyWm9QT3FkUktsQ0JGUXl1UTVfaGdtVEY1Z3JfbXVhVm9lQWhTVTVGdm9zYlFLUjJuWjRGRTBUQllzSEFUbm5fN0hMNHk1cmRtX1dnNVdyX1QzYUw3UW11elRILUkxS3hlX21V?oc=5) — Wed, 16 Dec 2026 05:00:51 GMT
+   - 路透社报道，美国原油库存下降及航运紧张局势推动油价反弹。
 
 ## 消费热榜
 
