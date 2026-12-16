@@ -19,7 +19,8 @@
 
 ```
 ├── daily_brief.py          # 抓取入口：调 skill 的 fetch_news.py → newsnow_hot → hot_radar → x_watch → world_radar → ai_radar → cluster → status.json
-├── render_daily.py         # 渲染中文 daily.md（含 zh.json 译文合并）
+├── render_daily.py         # 渲染中文 daily.md（译文优先按 URL 查 zh_by_url.json，其次原文标题 zh.json）
+├── translate_items.py      # 英文源条目按 URL 并行翻译成中文（OpenAI 兼容端点，本地 translate_local.json 或 env NEWS_TRANSLATE_BASE）→ zh_by_url.json
 ├── hot_radar.py topics.json        # 关键词雷达 + 话题表（7 个话题：queries / match / entities）
 ├── cluster.py              # 跨源实体聚类（标题匹配，Jaccard≥0.5，≥2 发布方上榜）
 ├── newsnow_hot.py          # NewsNow 公共 API 25 个热榜平台 + calculate_news_weight 加权命中
@@ -97,6 +98,7 @@ python arxiv_report.py --days 30 --top 25 --out reports/2026-12-16/arxiv_report.
 9. **x.com 访客页**内嵌 `tweet_results` JSON（需 unescape `\"`）；转发/他人帖子也会出现在页面里 → `x_watch.py` 按作者过滤；fxtwitter `/2/conversation/<id>` 拿回复串。
 10. **GitHub 提速（2026-12-16）**：Search API 未认证 10 次/分；**有 token（env `GITHUB_TOKEN`/`GH_TOKEN`，或本机 `gh auth token` 成功）→ 鉴权 API（30 次/分）4 个查询并行，全量 fetch_all 5–6s（search ~2s）**；无 token → 免 API 网页搜索 `github.com/search` 内嵌 JSON（`blackbirdSearchRoute.results`，10 条/页）并发作为快路径，失败才回退 API。注意 `github.com/search` 突发限流很凶（约 5 个并发请求后 HTTP 429，`Retry-After: 3600`），所以限并发 + 重试 + 回退。Trending HTML 页可并发（14 个语言页 + 周榜 + 中英文圈 + developers 全并发）；releases / commits 走 `github.com/<repo>/releases.atom` / `commits/<branch>.atom`，不占 API 配额；GitHubTrendingRSS（`mshibanami.github.io/GitHubTrendingRSS/{daily,weekly,monthly}/{all,<lang>}.xml`）是静态 CDN 的 trending 备源（6 个 feed 并发 0.8s）。
 12. **Gmail API 有 per-user query-cost 配额**（本项目用过「Units per minute per user」403）：`gmail_news.py` 只发 1 次 `messages.list`（`maxResults=40`）+ 顺序 `messages.get` 最多 25 封、间隔 0.25s、本地 cache 增量、403/429 退避 20s×2 后放弃本轮。另：只读 GET、只收白名单发件人；私人邮件/验证码/账单/交易永不进报告。
+13. **译文别按位置存**：`zh.json` 的 `<source>#<index>` 键在重跑 `daily_brief.py` 后必然错位（各源排序会变，实测同位置 URL 重合可低至 0/10）→ `translate_items.py` 写 URL 键 `zh_by_url.json`，`render_daily.py` 优先按 URL 查。
 11. **某些校园网 / 受限网络**：HN 全族被 Infoblox DNS 拦截（返回 0，不崩）；`hot_radar.py` 对非 JSON 响应当 blocked 处理。
 
 ## 参考与致谢（开源轮子）
